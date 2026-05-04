@@ -1,5 +1,5 @@
 public enum NotificationPermission : String, CaseIterable {
-    
+
     case Alert = "Alert"
     case Sound = "Sound"
     case Badge = "Badge"
@@ -11,7 +11,7 @@ public enum NotificationPermission : String, CaseIterable {
     case PreciseAlarms = "PreciseAlarms"
     case FullScreenIntent = "FullScreenIntent"
     case Car = "Car"
-        
+
     static func fromString(_ label: String) -> NotificationPermission? {
         return self.allCases.first{ "\($0)" == label }
     }

@@ -9,9 +9,9 @@ import Foundation
 
 public class BadgeManager : AwesomeLifeCycleEventListener {
     let TAG:String = "BadgeManager"
-    
+
     // ************** SINGLETON PATTERN ***********************
-    
+
     static var instance:BadgeManager?
     public static var shared:BadgeManager {
         get {
@@ -20,17 +20,17 @@ public class BadgeManager : AwesomeLifeCycleEventListener {
             return BadgeManager.instance!
         }
     }
-    
+
     private init(){
         _ = LifeCycleManager.shared.subscribe(listener: self)
     }
-    
+
     public func onNewLifeCycleEvent(lifeCycle: NotificationLifeCycle) {
         syncBadgeAmount()
     }
-    
+
     // ********************************************************
-    
+
     private var _badgeAmount:NSNumber = 0
 
     public var globalBadgeCounter:Int {
@@ -45,10 +45,10 @@ public class BadgeManager : AwesomeLifeCycleEventListener {
             }
             return _badgeAmount.intValue
         }
-        
+
         set {
             _badgeAmount = NSNumber(value: newValue)
-            
+
             if !SwiftUtils.isRunningOnExtension() && Thread.isMainThread {
                 UIApplication.shared.applicationIconBadgeNumber = newValue
             }
@@ -58,11 +58,11 @@ public class BadgeManager : AwesomeLifeCycleEventListener {
             setGlobalBadgeCounterInStorage(newValue: newValue)
         }
     }
-    
+
     public func syncBadgeAmount(){
         setGlobalBadgeCounterInStorage(newValue: globalBadgeCounter)
     }
-    
+
     public func setGlobalBadgeCounterInStorage(newValue:Int) {
         let userDefaults = UserDefaults(suiteName: Definitions.USER_DEFAULT_TAG)
         userDefaults!.set(newValue, forKey: Definitions.BADGE_COUNT)

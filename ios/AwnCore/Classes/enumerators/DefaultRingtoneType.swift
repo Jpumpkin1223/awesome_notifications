@@ -6,9 +6,9 @@
 //
 
 public enum DefaultRingtoneType : String, CaseIterable {
-    
+
     case Ringtone = "Ringtone"
     case Notification = "Notification"
     case Alarm = "Alarm"
-    
+
 }

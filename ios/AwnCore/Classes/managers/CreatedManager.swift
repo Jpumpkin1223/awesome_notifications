@@ -8,9 +8,9 @@
 import Foundation
 
 public class CreatedManager {
-    
+
     static let shared:SharedManager = SharedManager(tag: Definitions.SHARED_CREATED)
-    
+
     public static func removeCreated(id:Int) -> Bool {
         return shared.remove(referenceKey: String(id));
     }
@@ -18,12 +18,12 @@ public class CreatedManager {
     public static func listCreated() -> [NotificationReceived] {
         var returnedList:[NotificationReceived] = []
         let dataList = shared.getAllObjects()
-        
+
         for data in dataList {
             let received:NotificationReceived = NotificationReceived(nil).fromMap(arguments: data) as! NotificationReceived
             returnedList.append(received)
         }
-        
+
         return returnedList
     }
 
@@ -45,5 +45,5 @@ public class CreatedManager {
     public static func cancelCreated(id:Int) {
         _ = shared.remove(referenceKey: String(id))
     }
-    
+
 }

@@ -12,7 +12,7 @@ class FloatUtils {
     public static func isNullOrEmpty(_ value:Float?) -> Bool {
         return value == nil
     }
-    
+
     // Note: sometimes Json parser converts Integer into Double values
     public static func extractFloat(_ value: Any?, defaultValue: AnyObject) -> Float {
         if(value == nil){
@@ -22,9 +22,9 @@ class FloatUtils {
     }
 
     public static func convertToFloat(value: Any?) -> Float? {
-    
+
         var floatValue:Float? = nil
-        
+
         if(value != nil) {
 
             if (value is Float) {

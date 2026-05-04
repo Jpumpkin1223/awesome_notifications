@@ -14,12 +14,12 @@ import Foundation
 
 @available(iOS 10.0, *)
 open class AwesomeContentExtension: UIViewController, UNNotificationContentExtension {
-    
+
     open override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .red
     }
-    
+
     public func didReceive(_ notification: UNNotification) {
     }
 }

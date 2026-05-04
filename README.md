@@ -64,7 +64,7 @@ All notification types can be created locally or via remote push services, with 
 <br>
 
 # 🛑 ATTENTION - PLUGIN UNDER DEVELOPMENT
-    
+
 ![image](https://user-images.githubusercontent.com/40064496/155188371-48e22104-8bb8-4f38-ba1a-1795eeb7b81b.png)
 
 *Working Progress Percentages of Awesome Notifications Plugin*
@@ -89,11 +89,11 @@ Help us improve and maintain our work with donations of any amount via Stripe or
 
 [*![Donate With Stripe](https://github.com/rafaelsetragni/awesome_notifications/blob/68c963206885290f8a44eee4bfc7e7b223610e4a/example/assets/readme/stripe.png?raw=true)*](https://donate.stripe.com/3cs14Yf79dQcbU4001)
 [*![Donate With Buy Me A Coffee](https://github.com/rafaelsetragni/awesome_notifications/blob/95ee986af0aa59ccf9a80959bbf3dd60b5a4f048/example/assets/readme/buy-me-a-coffee.jpeg?raw=true)*](https://www.buymeacoffee.com/rafaelsetragni)
-    
+
 <br>
 <br>
 
-# 💬 Discord Chat Server 
+# 💬 Discord Chat Server
 
 Stay up to date with new updates and get community support by subscribing to our Discord chat server:
 
@@ -101,7 +101,7 @@ Stay up to date with new updates and get community support by subscribing to our
 
 <br>
 <br>
-    
+
 # ✅ Next steps
 
 - Include `Web support`
@@ -153,7 +153,7 @@ We are constantly working to improve Awesome Notifications and provide support f
 
 ### From Version 0.8.X to 0.9.X:
 
-- **Awesome Notifications Podfile Modification:** 
+- **Awesome Notifications Podfile Modification:**
   Modifications to the `Podfile` file are now required for local notifications on iOS. This update ensures that your pod packages are configured correctly for both main and extended targets on iOS.
 
   **Before:**
@@ -178,7 +178,7 @@ We are constantly working to improve Awesome Notifications and provide support f
     update_awesome_pod_build_settings(installer)
     ################  Awesome Notifications pod modification  ###################
   end
-  
+
   ################  Awesome Notifications pod modification  ###################
   awesome_pod_file = File.expand_path(File.join('plugins', 'awesome_notifications', 'ios', 'Scripts', 'AwesomePodFile'), '.symlinks')
   require awesome_pod_file
@@ -361,8 +361,8 @@ dependencies:
   awesome_notifications_fcm: ^0.11.0 # This version is managed by core plugin
   # Attention:
   # The firebase_messaging plugin is not necessary. awesome_notifications_fcm is a replacement for it
-  # firebase_messaging: ^X.X.X 
-  
+  # firebase_messaging: ^X.X.X
+
   # Firebase plugins, in case you intend to use Push Notifications with awesome packages
   firebase_core: ^X.X.X # use the latest available
 ```
@@ -383,7 +383,7 @@ Now you need to modify some files in native libraries to use awesome_notificatio
 ```Gradle
 buildscript {
     ...
-    
+
     dependencies {
         classpath 'com.android.tools.build:gradle:8.1.1'
     }
@@ -454,14 +454,14 @@ To ensure that Awesome Notifications is correctly configured with your iOS app, 
     installer.pods_project.targets.each do |target|
       flutter_additional_ios_build_settings target
     end
-  
+
     ################  Awesome Notifications pod modification 1 ###################
     awesome_pod_file = File.expand_path(File.join('plugins', 'awesome_notifications', 'ios', 'Scripts', 'AwesomePodFile'), '.symlinks')
     require awesome_pod_file
     update_awesome_pod_build_settings(installer)
     ################  Awesome Notifications pod modification 1 ###################
   end
-  
+
   ################  Awesome Notifications pod modification 2 ###################
   awesome_pod_file = File.expand_path(File.join('plugins', 'awesome_notifications', 'ios', 'Scripts', 'AwesomePodFile'), '.symlinks')
   require awesome_pod_file
@@ -726,7 +726,7 @@ In the initialization of your `notification_controller.dart`:
         final receivedAction = ReceivedAction().fromMap(serializedData);
         _handleActionReceived(receivedAction);
     });
-    
+
     // Set the initialization flag
     _initialized = true;
 ```
@@ -746,7 +746,7 @@ In your `onActionReceivedMethod` method:
         return;
       }
     }
-    
+
     print('Action running on background isolate');
     await _handleActionReceived(received);
   }
@@ -765,7 +765,7 @@ In your `onActionReceivedMethod` method:
 
 <br>
 
-4. On Android, if you press the back button until leaves the app and then reopen it using the "Recent apps list" *`THE LAST APP INITIALIZATION WILL BE REPEATED`*. 
+4. On Android, if you press the back button until leaves the app and then reopen it using the "Recent apps list" *`THE LAST APP INITIALIZATION WILL BE REPEATED`*.
 So, in the case where the app was started up by a notification, in this exclusive case the notification action will be repeated. If this is not desirable behavior for your app, you will need to handle this case specifically in your app's logic.
 
 <br>
@@ -791,9 +791,9 @@ override func application(
       GeneratedPluginRegistrant.register(with: self)
 
       // This function registers the desired plugins to be used within a notification background action
-      SwiftAwesomeNotificationsPlugin.setPluginRegistrantCallback { registry in          
+      SwiftAwesomeNotificationsPlugin.setPluginRegistrantCallback { registry in
           SwiftAwesomeNotificationsPlugin.register(
-            with: registry.registrar(forPlugin: "io.flutter.plugins.awesomenotifications.AwesomeNotificationsPlugin")!)          
+            with: registry.registrar(forPlugin: "io.flutter.plugins.awesomenotifications.AwesomeNotificationsPlugin")!)
           FLTSharedPreferencesPlugin.register(
             with: registry.registrar(forPlugin: "io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin")!)
       }
@@ -833,7 +833,7 @@ To run and debug the Complete Example App, follow the steps below:
 
 <br>
 <br>
-    
+
 # 🔷 Awesome Notification's Flowchart
 
 Notifications are received by local code or Push service using native code, so the messages will appear immediately or at schedule time, independent of your application is running or not.
@@ -848,9 +848,9 @@ Notifications are received by local code or Push service using native code, so t
 The notification events are only delivered after `setListeners` method being called, and they are not always delivered at same time as they happen.
 The awesome notifications event methods available to track your notifications are:
 
-* **onNotificationCreatedMethod (optional)**: Fires when a notification is created  
-* **onNotificationDisplayedMethod (optional)**: Fires when a notification is displayed on system status bar  
-* **onActionReceivedMethod (required)**: Fires when a notification is tapped by the user  
+* **onNotificationCreatedMethod (optional)**: Fires when a notification is created
+* **onNotificationDisplayedMethod (optional)**: Fires when a notification is displayed on system status bar
+* **onActionReceivedMethod (required)**: Fires when a notification is tapped by the user
 * **onDismissedActionReceivedMethod (optional)**: Fires when a notification is dismissed by the user (sometimes the OS denies the deliver)
 
 ... and these are the delivery conditions:
@@ -885,7 +885,7 @@ Remember that for silent types, it is necessary to use the await keyword to prev
 
 # 🟦 Notification's Category
 
-The notification category is a group of predefined categories that best describe the nature of the notification and may be used by some systems to rank, delay or filter the notifications. 
+The notification category is a group of predefined categories that best describe the nature of the notification and may be used by some systems to rank, delay or filter the notifications.
 
 ***It's highly recommended to always correctly categorize your notifications***.
 
@@ -929,7 +929,7 @@ Permissions can be defined in three types:
 As a good practice, always check if the permissions you desire are granted before creating any new notification, regardless of the platform. To check if a permission requires explicit user consent, call the method `shouldShowRationaleToRequest`. The list of permissions that require a rationale to the user can differ between platforms and OS versions. If your app does not require a permission to execute what you need, consider not requesting it, respecting the user's will.
 
 <br>
-    
+
 ### Notification's Permissions:
 
 - Alert: Alerts are notifications with high priority that pops up on the user screen. Notifications with normal priority only shows the icon on status bar.
@@ -954,11 +954,11 @@ As a good practice, always check if the permissions you desire are granted befor
 
 - Car: The ability to display notifications while the device is in car mode.
 
-    
+
 OBS: If none permission is requested through `requestPermissionToSendNotifications` method, the standard permissions requested are Alert, Badge, Sound, Vibrate and Light.
 
 <br>
-    
+
 ### Notification's Permission Level
 
 A permission can be segregated in 3 different levels:
@@ -971,7 +971,7 @@ A permission can be segregated in 3 different levels:
 - Channel level: The permissions set on the channel has effect only for notifications displayed through that specific channel.
 
 <br>
-    
+
 ### Full example on how to request permissions
 
 Below is a complete example of how to check if the desired permission is enabled and how to request it by showing a dialog with a rationale if necessary (this example is taken from our sample app):
@@ -1254,14 +1254,14 @@ await AwesomeNotifications().createNotification(
   schedule: NotificationCalendar.fromDate(date: scheduleTime));
 ```
 
-Also, to allow the schedules to be recreated when the device is restarted, you need to add these permissions and these listeners on your AndroidManifest file: 
+Also, to allow the schedules to be recreated when the device is restarted, you need to add these permissions and these listeners on your AndroidManifest file:
 ```xml
 <manifest>
 
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
   <application>
-    
+
     <receiver android:name="me.carda.awesome_notifications.core.broadcasters.receivers.ScheduledNotificationReceiver" android:exported="true" />
     <receiver android:name="me.carda.awesome_notifications.core.broadcasters.receivers.RefreshSchedulesReceiver" android:exported="true">
       <intent-filter>
@@ -1269,7 +1269,7 @@ Also, to allow the schedules to be recreated when the device is restarted, you n
         <action android:name="android.intent.action.QUICKBOOT_POWERON" />
       </intent-filter>
     </receiver>
-    
+
   </application>
 </manifest>
 ```
@@ -1672,7 +1672,7 @@ For Android versions 11 and above, you must request the user's consent to enable
 
 <br>
 <br>
-    
+
 # 🏗 Notification Structures
 
 
@@ -1681,30 +1681,30 @@ For Android versions 11 and above, you must request the user's consent to enable
 
 ```Dart
 NotificationContent (
-    id: int, 
-    channelKey: String, 
-    title: String?, 
-    body: String?, 
-    summary: String?, 
-    category: NotificationCategory?, 
-    badge: int?, 
-    showWhen: bool?, 
-    displayOnForeground: bool?, 
-    displayOnBackground: bool?, 
-    icon: String?, 
-    largeIcon: String?, 
-    bigPicture: String?, 
-    autoDismissible: bool?, 
-    chronometer: Duration?, 
-    timeoutAfter: Duration?, 
-    color: Color?, 
-    backgroundColor: Color?, 
-    payload: Map<String, String>?, 
-    notificationLayout: NotificationLayout?, 
-    hideLargeIconOnExpand: bool?, 
-    locked: bool?, 
-    progress: double?, 
-    ticker: String?, 
+    id: int,
+    channelKey: String,
+    title: String?,
+    body: String?,
+    summary: String?,
+    category: NotificationCategory?,
+    badge: int?,
+    showWhen: bool?,
+    displayOnForeground: bool?,
+    displayOnBackground: bool?,
+    icon: String?,
+    largeIcon: String?,
+    bigPicture: String?,
+    autoDismissible: bool?,
+    chronometer: Duration?,
+    timeoutAfter: Duration?,
+    color: Color?,
+    backgroundColor: Color?,
+    payload: Map<String, String>?,
+    notificationLayout: NotificationLayout?,
+    hideLargeIconOnExpand: bool?,
+    locked: bool?,
+    progress: double?,
+    ticker: String?,
     actionType: ActionType?
 )
 ```
@@ -1750,7 +1750,7 @@ NotificationContent (
 
 1. Custom vibrations are only available for Android devices.
 2. ProgressBar and Inbox layouts are only available for Android devices.
-    
+
 <br>
 <br>
 
@@ -1842,7 +1842,7 @@ NotificationContent (
 
 <br>
 <br>
-    
+
 
 # Common Known Issues
 
@@ -1872,7 +1872,7 @@ For example, you can add the following line of code to your AndroidManifest.xml 
     </application>
 </manifest>
 ```
-    
+
 To learn more about this issue and how to fix it, please visit [Android 12 - Safer component exporting](https://developer.android.com/about/versions/12/behavior-changes-12?hl=pt-br#exported)
 
 <br>
@@ -1969,7 +1969,7 @@ In your `AndroidManifest.xml` inside the `<manifest>` tag add:
 Next, you have to add the `<service>` tag to your `AndroidManifest.xml`. Inside your `<application>` tag add
 ```xml
  <service android:name="me.carda.awesome_notifications.core.services.ForegroundService"
-          android:enabled="true"            
+          android:enabled="true"
           android:exported="false"
           android:stopWithTask="true"
           android:foregroundServiceType=AllServiceTypesThatYouChosen
@@ -2007,4 +2007,3 @@ If the icon of the notification is not set or not valid, the notification will a
 
 ### Foreground Services behaviour on platforms other than Android
 On any platform other than Android, all foreground service methods are no-ops (they do nothing when called), so you don't need to do a platform check before calling them.
-

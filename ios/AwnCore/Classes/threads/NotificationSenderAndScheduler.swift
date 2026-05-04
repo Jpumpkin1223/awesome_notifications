@@ -16,21 +16,21 @@ public class NotificationSenderAndScheduler {
     private var appLifeCycle:       NotificationLifeCycle
     private var notificationModel:  NotificationModel?
     private var content:            UNMutableNotificationContent?
-    
+
     private var refreshNotification:Bool = false
     private var created:   Bool = false
     private var scheduled: RealDateTime?
     private var startTime: DispatchTime
-    
+
     private var originalUserInfo:[AnyHashable:Any]?
-    
+
     public static func send(
         createdSource: NotificationSource,
         notificationModel: NotificationModel,
         completion: @escaping (Bool, UNMutableNotificationContent?, Error?) -> (),
         appLifeCycle: NotificationLifeCycle
     ) throws {
-        
+
         try NotificationSenderAndScheduler(
                 createdSource: createdSource,
                 notificationModel: notificationModel,
@@ -39,7 +39,7 @@ public class NotificationSenderAndScheduler {
                 appLifeCycle: appLifeCycle
             ).send(completion: completion)
     }
-    
+
     public static func send(
         createdSource: NotificationSource,
         notificationModel: NotificationModel,
@@ -55,14 +55,14 @@ public class NotificationSenderAndScheduler {
                 appLifeCycle: appLifeCycle
             ).send(completion: completion)
     }
-    
+
     // Its only possible to mimic the persistent notification on iOS > 15
     @available(iOS 15.0, *)
     public static func mimicPersistentNotification(
         notificationModel: NotificationModel
     ) throws {
         notificationModel.importance = .Low
-        
+
         try NotificationSenderAndScheduler(
                 createdSource: notificationModel.content!.createdSource!,
                 notificationModel: notificationModel,
@@ -72,7 +72,7 @@ public class NotificationSenderAndScheduler {
             ).send(completion: { _, __, ___ in
             })
     }
-    
+
     private init(
         createdSource: NotificationSource,
         notificationModel: NotificationModel,
@@ -83,20 +83,20 @@ public class NotificationSenderAndScheduler {
         self.createdSource =
             createdSource == .Local  && notificationModel.schedule != nil ?
             .Schedule : createdSource
-        
+
         self.refreshNotification = isRefreshNotification
         self.content = content
         self.notificationModel = notificationModel
         self.appLifeCycle = appLifeCycle
         self.startTime = DispatchTime.now()
     }
-    
+
     private func send(completion: @escaping (Bool, UNMutableNotificationContent?, Error?) -> ()) throws {
 
         PermissionManager
             .shared
             .areNotificationsGloballyAllowed(whenGotResults: { (allowed) in
-            
+
             do{
                 if (allowed){
                     try self.execute(completion: completion)
@@ -126,7 +126,7 @@ public class NotificationSenderAndScheduler {
             )
         })
     }
-    
+
     /// AsyncTask METHODS BEGIN *********************************
 
     private func doInBackground(
@@ -136,20 +136,20 @@ public class NotificationSenderAndScheduler {
             completion(nil)
             return
         }
-            
+
         if (notificationModel.content!.id ?? -1) < 0 {
             notificationModel.content!.id = IntUtils.generateNextRandomId();
         }
-        
+
         try notificationModel.validate()
-        
+
         self.created =
             notificationModel
                 .content!
                 .registerCreateEvent(
                     inLifeCycle: self.appLifeCycle,
                     fromSource: self.createdSource)
-        
+
         if notificationModel.schedule != nil {
             let timeZone:TimeZone = self.notificationModel!.schedule!.timeZone ?? TimeZone.current
             notificationModel.schedule!.timeZone = timeZone
@@ -164,16 +164,16 @@ public class NotificationSenderAndScheduler {
             try showNotification(
                 notificationModel,
                 completion:  { [self] notificationModel in
-                    
+
                     // Only save DisplayedMethods if notificationModel was created and displayed successfully
                     guard let notificationModel:NotificationModel = notificationModel
                     else {
                         completion(nil)
                         return
                     }
-                        
+
                     let now = RealDateTime.init(fromTimeZone: RealDateTime.utcTimeZone)
-                    
+
                     if notificationModel.nextValidDate == nil {
                         notificationModel.content!.displayedDate = notificationModel.content!.createdDate
                         notificationModel.content!.displayedLifeCycle = notificationModel.content!.createdLifeCycle
@@ -183,7 +183,7 @@ public class NotificationSenderAndScheduler {
                         notificationModel.content!.displayedDate =
                             scheduled?.shiftTimeZone(toTimeZone: RealDateTime.utcTimeZone) ??
                             notificationModel.content!.displayedDate
-                        
+
                         if notificationModel.nextValidDate! <= now {
                             notificationModel.content!.displayedLifeCycle = self.appLifeCycle
                         }
@@ -191,13 +191,13 @@ public class NotificationSenderAndScheduler {
                             notificationModel.content!.displayedLifeCycle = NotificationLifeCycle.AppKilled
                         }
                     }
-                    
+
                     receivedNotification = NotificationReceived(notificationModel.content)
                     receivedNotification?.registerDisplayedEvent(inLifeCycle: self.appLifeCycle)
 
                     receivedNotification!.displayedLifeCycle =
                         receivedNotification!.displayedLifeCycle ?? self.appLifeCycle
-                    
+
                     completion(receivedNotification)
                 })
             return
@@ -212,16 +212,16 @@ public class NotificationSenderAndScheduler {
         completion: @escaping (Bool, UNMutableNotificationContent?, Error?) -> ()
     ){
         defer { printElapsedTime(scheduled: false) }
-        
+
         guard let receivedNotification = receivedNotification else {
             completion(false, nil, nil)
             return
         }
-        
+
         defer {
             completion(true, content, nil)
         }
-        
+
         if refreshNotification { return }
 
         if(created){
@@ -229,7 +229,7 @@ public class NotificationSenderAndScheduler {
                 .saveCreated(
                     received: receivedNotification)
         }
-        
+
         if scheduled == nil {
             DisplayedManager
                 .saveDisplayed(
@@ -242,18 +242,18 @@ public class NotificationSenderAndScheduler {
                     received: receivedNotification)
         }
     }
-    
+
     private func removePastSchedule(withId id:Int){
         _ = ScheduleManager
             .shared
             .remove(referenceKey: String(id))
     }
-    
+
     private func printElapsedTime(scheduled:Bool){
         if !AwesomeNotifications.debug {
             return
         }
-        
+
         let endTime = DispatchTime.now()
         let nanoTime = endTime.uptimeNanoseconds - startTime.uptimeNanoseconds
         let timeInterval:Double = Double(nanoTime) / 1_000_000

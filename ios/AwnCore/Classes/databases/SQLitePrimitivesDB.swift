@@ -16,7 +16,7 @@ public enum SQLiteError: Error {
 }
 
 public class SQLitePrimitivesDB {
-    
+
     private var DATABASE_VERSION = 1
     private var DATABASE_NAME = "AwesomePrimitivesDB.db"
 
@@ -28,7 +28,7 @@ public class SQLitePrimitivesDB {
     private let COLUMN_TAG = "tag"
     private let COLUMN_KEY = "key"
     private let COLUMN_VALUE = "value"
-    
+
     private let databasePath:URL
     private init() {
         databasePath = try! FileManager.default
@@ -36,10 +36,10 @@ public class SQLitePrimitivesDB {
             .appendingPathComponent(DATABASE_NAME)
 
         switch openDatabase(writable: true) {
-            
+
             case .success(let db):
                 onCreate(writableDb: db)
-            
+
             case .failure(let error):
                 print("Error opening database: \(error.localizedDescription)")
         }
@@ -70,7 +70,7 @@ public class SQLitePrimitivesDB {
     private func getReadableDatabase() -> Result<OpaquePointer, SQLiteError> {
         openDatabase(writable: false)
     }
-    
+
     private func execute(db: OpaquePointer, query: String, parameters: (() -> [Any])? = nil) -> Result<OpaquePointer, SQLiteError> {
         var statement: OpaquePointer?
 
@@ -109,23 +109,23 @@ public class SQLitePrimitivesDB {
         }
 
         let result = sqlite3_step(statement)
-        
+
         if result == SQLITE_NOTFOUND {
             return .failure(SQLiteError.notFound)
         }
-        
+
         if result == SQLITE_ROW {
             return .success(statement!)
         }
-        
+
         if result == SQLITE_DONE {
             return .success(statement!)
         }
-        
+
         return .failure(SQLiteError.queryFailed(String(cString: sqlite3_errmsg(db))))
     }
 
-    
+
     private func onCreate(writableDb: OpaquePointer) {
         let createStringTable = """
             CREATE TABLE IF NOT EXISTS \(TABLE_STRING) (
@@ -172,21 +172,21 @@ public class SQLitePrimitivesDB {
         """
         _ = execute(db: writableDb, query:createLongTable)
     }
-    
+
     private func commit(db: OpaquePointer){
         _ = execute(db: db, query: "COMMIT")
         close(db: db)
     }
-    
+
     private func rollback(db: OpaquePointer){
         _ = execute(db: db, query: "ROLLBACK")
         close(db: db)
     }
-    
+
     private func close(db: OpaquePointer){
         sqlite3_close(db)
     }
-    
+
     private func setValue<T>(tableName: String, tag: String, key: String, value: T) -> Result<Void, SQLiteError> {
         let query = """
             INSERT OR REPLACE INTO \(tableName) (\(COLUMN_TAG), \(COLUMN_KEY), \(COLUMN_VALUE))
@@ -231,7 +231,7 @@ public class SQLitePrimitivesDB {
     public func setString(tag: String, key: String, value: String) -> Result<Void, SQLiteError> {
         return setValue(tableName: TABLE_STRING, tag: tag, key: key, value: value)
     }
-    
+
     private func getValue<T>(tag: String, key: String, type: T.Type) -> Result<T?, SQLiteError> {
         let tableName: String
         switch type {
@@ -240,7 +240,7 @@ public class SQLitePrimitivesDB {
 
         case is Int64.Type:
             tableName = TABLE_STRING
-            
+
         case is Double.Type:
             tableName = TABLE_STRING
 
@@ -252,23 +252,23 @@ public class SQLitePrimitivesDB {
 
         case is String.Type:
             tableName = TABLE_STRING
-            
+
         default:
             return .failure(SQLiteError.notFound)
         }
-        
+
         let query = """
             SELECT \(COLUMN_VALUE) FROM \(tableName)
             WHERE \(COLUMN_TAG) = ? AND \(COLUMN_KEY) = ?
         """
 
-        
+
         let parameters = { [tag, key] as [Any] }
 
         switch getReadableDatabase() {
         case .success(let db):
             defer { close(db: db) }
-            
+
             switch execute(db: db, query: query, parameters: parameters) {
             case .success(let statement):
                 defer { sqlite3_finalize(statement) }
@@ -309,14 +309,14 @@ public class SQLitePrimitivesDB {
                 default:
                     return .failure(error)
                 }
-                
+
             }
 
         case .failure(let error):
             return .failure(error)
         }
     }
-    
+
     public func getBoolean(tag: String, key: String) -> Result<Bool?, SQLiteError> {
         return getValue(tag: tag, key: key, type: Bool.self)
     }
@@ -337,7 +337,7 @@ public class SQLitePrimitivesDB {
         return getValue(tag: tag, key: key, type: String.self)
     }
 
-    
+
     private func count(tableName: String, tag: String) -> Result<Int, SQLiteError> {
         let query = """
             SELECT COUNT(*)
@@ -349,11 +349,11 @@ public class SQLitePrimitivesDB {
         switch getReadableDatabase() {
         case .success(let db):
             defer { close(db: db)}
-            
+
             switch execute(db: db, query: query, parameters: { [tag] as [Any] }) {
             case .success(let statement):
                 defer { sqlite3_finalize(statement) }
-                
+
                 while sqlite3_step(statement) == SQLITE_ROW {
                     count = Int(sqlite3_column_int(statement, 0))
                 }
@@ -367,11 +367,11 @@ public class SQLitePrimitivesDB {
             return .failure(error)
         }
     }
-    
+
     public func stringCount(tag: String) -> Result<Int, SQLiteError> {
         return count(tableName: TABLE_STRING, tag: tag)
     }
-    
+
     public func floatCount(tag: String) -> Result<Int, SQLiteError> {
         return count(tableName: TABLE_FLOAT, tag: tag)
     }
@@ -388,7 +388,7 @@ public class SQLitePrimitivesDB {
         return count(tableName: TABLE_LONG, tag: tag)
     }
 
-    
+
     private func getAllValues<T>(tableName: String, tag: String, valueGetter: (OpaquePointer) -> T) -> Result<[String: T], SQLiteError> {
         var values: [String: T] = [:]
 
@@ -396,15 +396,15 @@ public class SQLitePrimitivesDB {
             SELECT \(COLUMN_KEY), \(COLUMN_VALUE) FROM \(tableName)
             WHERE \(COLUMN_TAG) = '\(tag)'
         """
-        
+
         switch getReadableDatabase() {
         case .success(let db):
             defer { close(db: db)}
-            
+
             switch execute(db: db, query: query, parameters: { [tag] as [Any] }) {
             case .success(let statement):
                 defer { sqlite3_finalize(statement) }
-                
+
                 while sqlite3_step(statement) == SQLITE_ROW {
                     let key = String(cString: sqlite3_column_text(statement, 0))
                     let value = valueGetter(statement)
@@ -421,7 +421,7 @@ public class SQLitePrimitivesDB {
             return .failure(error)
         }
     }
-    
+
     public func getAllStringValues(tag: String) -> Result<[String: String], SQLiteError> {
         getAllValues(tableName: TABLE_STRING, tag: tag) { statement in
             String(cString: sqlite3_column_text(statement, 1))
@@ -451,50 +451,50 @@ public class SQLitePrimitivesDB {
             sqlite3_column_int64(statement, 1)
         }
     }
-    
+
     private func setAllValues<T>(tableName: String, tag: String, values: [String: T]) -> Result<Void, SQLiteError> where T: Any {
         let query = """
             INSERT OR REPLACE INTO \(tableName) (\(COLUMN_TAG), \(COLUMN_KEY), \(COLUMN_VALUE))
             VALUES (?, ?, ?)
         """
-        
+
         switch getWritableDatabase() {
         case .success(let db):
             defer { close(db: db)}
-            
+
             _ = execute(db: db, query: "BEGIN TRANSACTION")
-            
+
             for (key, value) in values {
                 let parameters = [tag, key, value] as [Any]
                 let _ = execute(db: db, query: query, parameters: { parameters })
             }
-            
+
             _ = execute(db: db, query: "COMMIT")
             return .success(())
-            
+
         case .failure(let error):
             return .failure(SQLiteError.queryFailed(
                 "Error getting writable database: \(error.localizedDescription)"
             ))
         }
     }
-    
+
     public func setAllIntValues(tag: String, intValues: [String: Int]) -> Result<Void, SQLiteError> {
         return setAllValues(tableName: TABLE_INT, tag: tag, values: intValues)
     }
-    
+
     public func setAllStringValues(tag: String, stringValues: [String: String]) -> Result<Void, SQLiteError> {
         return setAllValues(tableName: TABLE_STRING, tag: tag, values: stringValues)
     }
-    
+
     public func setAllFloatValues(tag: String, floatValues: [String: Float]) -> Result<Void, SQLiteError> {
         return setAllValues(tableName: TABLE_FLOAT, tag: tag, values: floatValues)
     }
-    
+
     public func setAllBooleanValues(tag: String, booleanValues: [String: Bool]) -> Result<Void, SQLiteError> {
         return setAllValues(tableName: TABLE_BOOLEAN, tag: tag, values: booleanValues)
     }
-    
+
     public func setAllLongValues(tag: String, longValues: [String: Int64]) -> Result<Void, SQLiteError> {
         return setAllValues(tableName: TABLE_LONG, tag: tag, values: longValues)
     }
@@ -510,7 +510,7 @@ public class SQLitePrimitivesDB {
         switch getWritableDatabase() {
         case .success(let db):
             defer { close(db: db)}
-            
+
             switch execute(db: db, query: query, parameters: parameters) {
             case .success:
                 _ = execute(db: db, query: "COMMIT")
@@ -529,7 +529,7 @@ public class SQLitePrimitivesDB {
             ))
         }
     }
-    
+
     public func removeString(tag: String, key: String) -> Result<Void, SQLiteError> {
         return removeValue(tableName: TABLE_STRING, tag: tag, key: key)
     }
@@ -557,7 +557,7 @@ public class SQLitePrimitivesDB {
         switch getWritableDatabase() {
         case .success(let db):
             defer { close(db: db)}
-            
+
             switch execute(db: db, query: query, parameters: parameters) {
             case .success:
                 _ = execute(db: db, query: "COMMIT")
@@ -569,7 +569,7 @@ public class SQLitePrimitivesDB {
                     "Error removing values: \(error.localizedDescription)"
                 ))
             }
-            
+
         case .failure(let error):
             return .failure(SQLiteError.queryFailed(
                 "Error getting writable database: \(error.localizedDescription)"
@@ -605,7 +605,7 @@ public class SQLitePrimitivesDB {
             removeAllFloat(tag: tag),
             removeAllBoolean(tag: tag)
         ]
-        
+
         let firstFailure = results.first(where: { result in
             if case let .failure(error) = result {
                 print("Error removing all values: \(error.localizedDescription)")
@@ -613,11 +613,11 @@ public class SQLitePrimitivesDB {
             }
             return false
         })
-        
+
         if let firstFailure = firstFailure {
             return firstFailure
         }
-        
+
         return .success(())
     }
 }

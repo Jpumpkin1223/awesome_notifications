@@ -9,11 +9,11 @@ import Foundation
 
 
 public class ExceptionFactory {
-    
+
     static let TAG:String = "ExceptionFactory"
-    
+
     // ************** SINGLETON PATTERN ***********************
-    
+
     static var instance:ExceptionFactory?
     public static var shared:ExceptionFactory {
         get {
@@ -22,9 +22,9 @@ public class ExceptionFactory {
         }
     }
     private init(){}
-    
+
     // ************** FACTORY METHODS ***********************
-    
+
     public func createNewAwesomeException(
                 className:String,
                 code:String,

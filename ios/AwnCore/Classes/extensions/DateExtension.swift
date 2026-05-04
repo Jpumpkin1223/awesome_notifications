@@ -8,11 +8,11 @@
 import Foundation
 
 extension Date {
-    
+
     public static func localTimeZone() -> TimeZone {
         return TimeZone.autoupdatingCurrent
     }
-    
+
     public func getTime() -> Int64 {
         return Int64((self.timeIntervalSince1970 * 1000.0).rounded())
     }
@@ -20,7 +20,7 @@ extension Date {
     init(fromMilliseconds:Int64) {
         self = Date(timeIntervalSince1970: TimeInterval(fromMilliseconds) / 1000)
     }
-    
+
     var millisecondsSince1970:Int64 {
         return Int64((self.timeIntervalSince1970 * 1000.0).rounded())
     }
@@ -28,7 +28,7 @@ extension Date {
     init(milliseconds:Int64) {
         self = Date(timeIntervalSince1970: TimeInterval(milliseconds) / 1000)
     }
-    
+
     var secondsSince1970:Int64 {
         return Int64((self.timeIntervalSince1970).rounded(.up))
     }
@@ -36,19 +36,19 @@ extension Date {
     init(seconds:Int64) {
         self = Date(timeIntervalSince1970: TimeInterval(seconds))
     }
-    
+
     var nanosecond: Int { return Calendar.current.component(.nanosecond,  from: self)   }
-    
+
     // the same for your local time
     var preciseLocalTime: String {
         return Formatter.preciseLocalTime.string(for: self) ?? ""
     }
-    
+
     // or GMT time
     var preciseGMTTime: String {
         return Formatter.preciseGMTTime.string(for: self) ?? ""
     }
-    
+
     func toDateComponents() -> DateComponents {
         let calendar = Calendar.current
         return DateComponents(
@@ -65,7 +65,7 @@ extension Date {
             weekOfYear: calendar.component(.weekOfYear, from: self)
         )
     }
-    
+
     var dateComponents: DateComponents {
         let calendar = Calendar.current
         var components:DateComponents = DateComponents()
@@ -77,23 +77,23 @@ extension Date {
         components.year = calendar.component(.year, from: self)
         return components
     }
-    
+
     public func toString(toTimeZone timeZone:String?) -> String? {
-        
+
         let dateFormatter = DateFormatter()
         guard let timeZone:TimeZone = timeZone == nil ? TimeZone.autoupdatingCurrent : TimeZone(identifier: timeZone!)
         else { return nil }
-        
+
         dateFormatter.timeZone = timeZone
         dateFormatter.dateFormat = Definitions.DATE_FORMAT
 
         return dateFormatter.string(from: self)
     }
-    
+
     public func getTimeZone() -> TimeZone? {
         return TimeZone(secondsFromGMT: TimeZone.current.secondsFromGMT(for: self))
     }
-    
+
     public func getLocalDate(fromTimeZone timeZone:String?) -> Date {
         return Date() // there is no timezone component into dates in swift
     }

@@ -10,7 +10,7 @@ import Foundation
 public class TimeZoneUtils {
 
     // *****************************  SINGLETON PATTERN  *****************************
-    
+
     static var instance:TimeZoneUtils?
     public static var shared:TimeZoneUtils {
         get {
@@ -27,10 +27,10 @@ public class TimeZoneUtils {
         else {
             return nil
         }
-            
+
         let pattern = #"^((\-|\+)?(\d{2}(:\d{2})?))|(\S+)$"#
         let matcher = timeZoneId.matchList(pattern)
-        
+
         var finalTimeZone:TimeZone?
         if !matcher.isEmpty {
             let matches:[String] = matcher[0]
@@ -47,11 +47,11 @@ public class TimeZoneUtils {
               finalTimeZone = TimeZone.init(identifier: matches[5])
             }
         }
-        
+
         if finalTimeZone?.identifier.contains(timeZoneId) ?? false {
             return finalTimeZone
         }
-        
+
         return nil
     }
 

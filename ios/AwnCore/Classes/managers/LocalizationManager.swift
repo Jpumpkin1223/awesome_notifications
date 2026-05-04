@@ -9,12 +9,12 @@ import Foundation
 
 class LocalizationManager {
     static let shared = LocalizationManager()
-    
+
     func setLocalization(languageCode: String? = nil) -> Bool {
         let langCode =
             languageCode ??
             Locale.preferredLanguages[0]
-        
+
         switch SQLitePrimitivesDB.shared.setString(
             tag: "localization",
             key: "languageCode",
@@ -35,20 +35,20 @@ class LocalizationManager {
             return false
         }
     }
-    
+
     func getLocalization() -> String {
         let appLangCode = Locale.preferredLanguages[0]
-        
+
         switch SQLitePrimitivesDB.shared.getString(
             tag: "localization",
             key: "languageCode"
         ) {
-            
+
         case .success(let value):
             return (value ?? appLangCode)
                 .lowercased()
                 .replacingOccurrences(of: "_", with: "-")
-            
+
         case .failure(let error):
             let error = ExceptionFactory.shared.createNewAwesomeException(
                 className: "LocalizationManager",

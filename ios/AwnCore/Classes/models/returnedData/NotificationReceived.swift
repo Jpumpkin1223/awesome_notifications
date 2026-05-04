@@ -8,12 +8,12 @@
 import Foundation
 
 public class NotificationReceived : NotificationContentModel {
-    
+
     init(_ contentModel:NotificationContentModel?){
         super.init()
-        
+
         if(contentModel == nil){ return }
-        
+
         self.id = contentModel!.id
         self.channelKey = contentModel!.channelKey
         self.title = contentModel!.title
@@ -30,7 +30,7 @@ public class NotificationReceived : NotificationContentModel {
         self.progress = contentModel!.progress
         self.ticker = contentModel!.ticker
         self.locked = contentModel!.locked
-        
+
         self.displayOnForeground = contentModel!.displayOnForeground
         self.displayOnBackground = contentModel!.displayOnBackground
 
@@ -42,8 +42,8 @@ public class NotificationReceived : NotificationContentModel {
         self.createdSource = contentModel!.createdSource
         self.createdLifeCycle = contentModel!.createdLifeCycle
         self.createdDate = contentModel!.createdDate
-        
+
         self.actionType = contentModel!.actionType
     }
-    
+
 }

@@ -7,12 +7,12 @@
 import Foundation
 
 public protocol BackgroundExecutor {
-    
+
     init()
-    
+
     var isRunning:Bool { get }
     var isNotRunning:Bool { get }
-        
+
     func runBackgroundProcess(
         silentActionRequest: SilentActionRequest,
         dartCallbackHandle:Int64,

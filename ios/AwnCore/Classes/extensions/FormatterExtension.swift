@@ -6,9 +6,9 @@
 //
 
 import Foundation
- 
+
 extension Formatter {
-    
+
     // create static date formatters for your date representations
     static let preciseLocalTime: DateFormatter = {
         let formatter = DateFormatter()

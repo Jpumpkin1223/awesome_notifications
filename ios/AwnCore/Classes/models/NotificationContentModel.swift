@@ -8,7 +8,7 @@
 import Foundation
 
 public class NotificationContentModel : AbstractModel {
-    
+
     static let TAG = "NotificationContentModel"
 
     public var id: Int?
@@ -18,10 +18,10 @@ public class NotificationContentModel : AbstractModel {
     public var body: String?
     public var summary: String?
     public var showWhen: Bool?
-    
+
     public var actionButtons:[NotificationButtonModel]?
     public var payload:[String:String?]?
-    
+
     public var wakeUpScreen: Bool?
     public var playSound: Bool?
     public var customSound: String?
@@ -41,9 +41,9 @@ public class NotificationContentModel : AbstractModel {
 
     public var roundedLargeIcon: Bool?
     public var roundedBigPicture: Bool?
-    
+
     public var actionType: ActionType?
-    
+
     public var privacy: NotificationPrivacy?
     public var privateMessage: String?
 
@@ -54,9 +54,9 @@ public class NotificationContentModel : AbstractModel {
     public var displayedLifeCycle: NotificationLifeCycle?
     public var createdDate: RealDateTime?
     public var displayedDate: RealDateTime?
-    
+
     public init(){}
-    
+
     func registerCreateEvent(
         inLifeCycle lifeCycle: NotificationLifeCycle,
         fromSource createdSource: NotificationSource
@@ -67,12 +67,12 @@ public class NotificationContentModel : AbstractModel {
             self.createdDate =
                     RealDateTime.init(
                         fromTimeZone: RealDateTime.utcTimeZone)
-            
+
             return true
         }
         return false
     }
-    
+
     public func registerDisplayedEvent(
         inLifeCycle lifeCycle: NotificationLifeCycle
     ){
@@ -81,7 +81,7 @@ public class NotificationContentModel : AbstractModel {
                 RealDateTime.init(
                     fromTimeZone: TimeZone(identifier: "UTC"))
     }
-    
+
     public func registerLastDisplayedEvent(
         inLifeCycle lifeCycle: NotificationLifeCycle,
         fromNotificationResponse response: UNNotificationResponse,
@@ -91,7 +91,7 @@ public class NotificationContentModel : AbstractModel {
             displayedDate = RealDateTime.init(
                 fromDate: response.notification.date,
                 inTimeZone: DateUtils.shared.utcTimeZone)
-            
+
             if schedule == nil {
                 registerDisplayedEvent(
                     inLifeCycle: lifeCycle
@@ -108,26 +108,26 @@ public class NotificationContentModel : AbstractModel {
             }
         }
     }
-    
+
     public func fromMap(arguments: [String : Any?]?) -> AbstractModel? {
-                
+
         self.id = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_ID, arguments: arguments)
         if((id ?? -1) < 0) {
             id = IntUtils.generateNextRandomId();
         }
-        
+
         _processRetroCompatibility(fromArguments: arguments)
-        
+
         self.channelKey     = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_CHANNEL_KEY, arguments: arguments)
         self.groupKey       = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_GROUP_KEY, arguments: arguments)
         self.title          = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_TITLE, arguments: arguments)
         self.body           = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_BODY, arguments: arguments)
         self.summary        = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_SUMMARY, arguments: arguments)
         self.showWhen       = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_SHOW_WHEN, arguments: arguments)
-        
+
         self.playSound             = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_PLAY_SOUND, arguments: arguments)
         self.customSound           = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_CUSTOM_SOUND, arguments: arguments)
-        
+
         self.wakeUpScreen          = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_WAKE_UP_SCREEN, arguments: arguments)
         self.locked                = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_LOCKED, arguments: arguments)
         self.icon                  = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_ICON, arguments: arguments)
@@ -142,38 +142,38 @@ public class NotificationContentModel : AbstractModel {
         self.progress              = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_PROGRESS, arguments: arguments)
         self.badge                 = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_BADGE, arguments: arguments)
         self.ticker                = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_TICKER, arguments: arguments)
-        
+
         self.roundedLargeIcon   = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_ROUNDED_LARGE_ICON, arguments: arguments)
         self.roundedBigPicture  = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_ROUNDED_BIG_PICTURE, arguments: arguments)
-        
+
         self.actionType         = EnumUtils<ActionType>.getEnumOrDefault(reference: Definitions.NOTIFICATION_ACTION_TYPE, arguments: arguments)
-        
+
         self.privacy            = EnumUtils<NotificationPrivacy>.getEnumOrDefault(reference: Definitions.NOTIFICATION_PRIVACY, arguments: arguments)
         self.privateMessage     = MapUtils<String>.getValueOrDefault(reference: Definitions.NOTIFICATION_PRIVATE_MESSAGE, arguments: arguments)
-        
+
         self.notificationLayout = EnumUtils<NotificationLayout>.getEnumOrDefault(reference: Definitions.NOTIFICATION_LAYOUT, arguments: arguments)
-        
+
         self.createdSource      = EnumUtils<NotificationSource>.getEnumOrDefault(reference: Definitions.NOTIFICATION_CREATED_SOURCE, arguments: arguments)
         self.createdLifeCycle   = EnumUtils<NotificationLifeCycle>.getEnumOrDefault(reference: Definitions.NOTIFICATION_CREATED_LIFECYCLE, arguments: arguments)
         self.displayedLifeCycle = EnumUtils<NotificationLifeCycle>.getEnumOrDefault(reference: Definitions.NOTIFICATION_DISPLAYED_LIFECYCLE, arguments: arguments)
         self.createdDate        = MapUtils<RealDateTime>.getRealDateOrDefault(reference: Definitions.NOTIFICATION_CREATED_DATE, arguments: arguments, defaultTimeZone: RealDateTime.utcTimeZone)
         self.displayedDate      = MapUtils<RealDateTime>.getRealDateOrDefault(reference: Definitions.NOTIFICATION_DISPLAYED_DATE, arguments: arguments, defaultTimeZone: RealDateTime.utcTimeZone)
-        
+
         self.payload  = MapUtils<[String:String?]>.getValueOrDefault(reference: Definitions.NOTIFICATION_PAYLOAD, arguments: arguments)
-        
+
         if StringUtils.shared.isNullOrEmpty(self.bigPicture, considerWhiteSpaceAsEmpty: true) {
             self.largeIcon = nil
         }
         if StringUtils.shared.isNullOrEmpty(self.bigPicture, considerWhiteSpaceAsEmpty: true) {
             self.bigPicture = nil
         }
-        
+
         return self
     }
-    
+
     public func toMap() -> [String : Any?] {
         var mapData:[String: Any?] = [:]
-        
+
         if(self.id != nil) {mapData[Definitions.NOTIFICATION_ID] = self.id}
         if(self.channelKey != nil) {mapData[Definitions.NOTIFICATION_CHANNEL_KEY] = self.channelKey}
         if(self.groupKey != nil) {mapData[Definitions.NOTIFICATION_GROUP_KEY] = self.groupKey}
@@ -212,14 +212,14 @@ public class NotificationContentModel : AbstractModel {
 
         return mapData
     }
-    
+
     func _processRetroCompatibility(fromArguments arguments: [String : Any?]?){
         if arguments?["autoCancel"] != nil {
             Logger.w(NotificationButtonModel.TAG, "autoCancel is deprecated. Please use autoDismissible instead.")
             autoDismissible = MapUtils<Bool>.getValueOrDefault(reference: "autoCancel", arguments: arguments)
         }
     }
-    
+
     public func validate() throws {
 
         if(IntUtils.isNullOrEmpty(id)){
@@ -231,7 +231,7 @@ public class NotificationContentModel : AbstractModel {
                         message: "Notification id is required",
                         detailedCode: ExceptionCode.DETAILED_REQUIRED_ARGUMENTS+".notificationContent.id")
         }
-        
+
         guard let channelKey:String = channelKey else {
             throw ExceptionFactory
                     .shared
@@ -241,7 +241,7 @@ public class NotificationContentModel : AbstractModel {
                         message: "channelKey cannot be null or empty",
                         detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS+".notificationContent.channelKey")
         }
-        
+
         if(ChannelManager.shared.getChannelByKey(channelKey: channelKey) == nil){
             throw ExceptionFactory
                     .shared
@@ -253,7 +253,7 @@ public class NotificationContentModel : AbstractModel {
         }
 
         try validateIcon(icon)
-        
+
         if notificationLayout == nil {
             notificationLayout = .Default
         } else {
@@ -265,7 +265,7 @@ public class NotificationContentModel : AbstractModel {
         try validateBigPicture()
         try validateLargeIcon()
     }
-    
+
     private func validateRequiredImages() throws {
         if bigPicture == nil && largeIcon == nil {
             throw ExceptionFactory
@@ -277,12 +277,12 @@ public class NotificationContentModel : AbstractModel {
                         detailedCode: ExceptionCode.DETAILED_REQUIRED_ARGUMENTS+".image.required")
         }
     }
-    
+
     private func validateIcon(_ icon:String?) throws {
         if StringUtils.shared.isNullOrEmpty(icon) {
             return
         }
-        
+
         let mediaType:MediaSource = BitmapUtils.shared.getMediaSourceType(mediaPath: icon)
         if mediaType != MediaSource.Resource {
             throw ExceptionFactory
@@ -294,7 +294,7 @@ public class NotificationContentModel : AbstractModel {
                         detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS+".smallIcon.invalid")
         }
     }
-    
+
     private func validateBigPicture() throws {
         if(bigPicture != nil && !BitmapUtils.shared.isValidBitmap(bigPicture)){
             throw ExceptionFactory
@@ -306,7 +306,7 @@ public class NotificationContentModel : AbstractModel {
                         detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS+".invalid.bigPicture")
         }
     }
-    
+
     private func validateLargeIcon() throws {
         if(largeIcon != nil && !BitmapUtils.shared.isValidBitmap(largeIcon)){
             throw ExceptionFactory

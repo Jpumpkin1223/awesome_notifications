@@ -8,12 +8,12 @@
 import Foundation
 
 class DismissedNotificationReceiver {
-    
+
     private let TAG = "DismissedNotificationReceiver"
-    
-    
+
+
     // **************************** SINGLETON PATTERN *************************************
-    
+
     static var instance:DismissedNotificationReceiver?
     public static var shared:DismissedNotificationReceiver {
         get {
@@ -23,10 +23,10 @@ class DismissedNotificationReceiver {
         }
     }
     private init(){}
-    
-    
+
+
     // **************************** OBSERVER PATTERN **************************************
-    
+
     public func addNewDismissEvent(
         fromResponse response: UNNotificationResponse,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -46,7 +46,7 @@ class DismissedNotificationReceiver {
                     message: "The dismiss content doesn't contain any awesome information",
                     detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS + ".addNewDismissEvent.jsonData")
         }
-            
+
         guard
             let notificationModel:NotificationModel =
                 NotificationBuilder
@@ -69,13 +69,13 @@ class DismissedNotificationReceiver {
                     message: "The dismiss content doesn't contain any valid awesome content",
                     detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS + ".addNewDismissEvent.dismissedReceived")
         }
-        
+
         dismissedReceived.registerDismissedEvent(
             withLifeCycle:
                 LifeCycleManager
                     .shared
                     .currentLifeCycle)
-        
+
         BroadcastSender
             .shared
             .sendBroadcast(

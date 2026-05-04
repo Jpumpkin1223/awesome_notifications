@@ -8,11 +8,11 @@
 import Foundation
 
 public class StringUtils {
-    
+
     let TAG = "StringUtils"
-    
+
     // ************** SINGLETON PATTERN ***********************
-    
+
     static var instance:StringUtils?
     public static var shared:StringUtils {
         get {
@@ -21,7 +21,7 @@ public class StringUtils {
         }
     }
     init(){}
-    
+
     // ************** SINGLETON PATTERN ***********************
 
     public func isNullOrEmpty(_ value:String?, considerWhiteSpaceAsEmpty:Bool = true) -> Bool {
@@ -29,7 +29,7 @@ public class StringUtils {
             value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true :
             value?.isEmpty ?? true
     }
-    
+
     public func random(length: Int) -> String {
         let letters : NSString = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
         let len = UInt32(letters.length)

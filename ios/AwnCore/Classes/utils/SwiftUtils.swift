@@ -7,9 +7,9 @@
 
 import Foundation
 public class SwiftUtils{
-    
+
     private static var _isExtension:Bool?
-    
+
     public static func isRunningOnExtension() -> Bool {
         if _isExtension == nil {
             _isExtension = Bundle.main.bundlePath.hasSuffix(".appex")

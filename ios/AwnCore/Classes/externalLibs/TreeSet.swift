@@ -8,10 +8,10 @@
 import Foundation
 
 public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStringConvertible {
-    
+
     public typealias Element = E
     public typealias Index = Int
-    
+
     private let reverse:Bool
 
   #if swift(>=4.1.50)
@@ -53,7 +53,7 @@ public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStr
 
     /// Returns the contents of the set as an array.
     public var contents: [Element] { return array }
-    
+
     /// Returns the content inside a position.
     public func atIndex(_ index: Int) -> Element? {
         if(index < 0 || index >= array.count){ return nil }
@@ -64,7 +64,7 @@ public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStr
     public func contains(_ member: Element) -> Bool {
         return array.contains(member)
     }
-    
+
     /// Adds an element to the ordered set.
     ///
     /// If it already contains the element, then the set is unchanged.
@@ -82,7 +82,7 @@ public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStr
     private func compare(first:E, second:E) -> Bool {
         return reverse ? (first > second) : (first < second)
     }
-    
+
     /// Remove and return the element at the beginning of the ordered set.
     public func removeFirst() -> Element {
         let firstElement = array.removeFirst()
@@ -94,12 +94,12 @@ public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStr
         let lastElement = array.removeLast()
         return lastElement
     }
-    
+
     /// Remove all elements.
     public func removeAll(keepingCapacity keepCapacity: Bool) {
         array.removeAll(keepingCapacity: keepCapacity)
     }
-    
+
     public func tail(reference:E) -> E? {
         if(isEmpty){ return nil }
         for val in array {
@@ -107,7 +107,7 @@ public class TreeSet<E: Comparable & Hashable>: Equatable, Collection, CustomStr
         }
         return nil
     }
-    
+
     public func hash(into hasher: inout Hasher) {
         hasher.combine(self.array)
     }

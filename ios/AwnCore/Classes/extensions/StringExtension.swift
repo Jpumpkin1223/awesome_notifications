@@ -2,16 +2,16 @@
 import CommonCrypto
 
 extension String {
-    
+
     public func charAt(_ pos:Int) -> Character {
         if(pos < 0 || pos >= count) { return Character("") }
         return Array(self)[pos]
     }
-    
+
     public func index(from: Int) -> Index {
         return self.index(startIndex, offsetBy: from)
     }
-    
+
     public func indexOf(_ char: Character) -> Int? {
        return firstIndex(of: char)?.utf16Offset(in: self)
     }
@@ -26,32 +26,32 @@ extension String {
         let untilIndex = index(from: until)
         return String(self[fromIndex..<untilIndex])
     }
-    
+
     public func indexOf(_ char: Character, offsetBy:Int) -> Int? {
         return substring(from: offsetBy).firstIndex(of: char)?.utf16Offset(in: self)
     }
-    
+
     public var isDigits: Bool {
         let notDigits = NSCharacterSet.decimalDigits.inverted
         return rangeOfCharacter(from: notDigits, options: String.CompareOptions.literal, range: nil) == nil
     }
-    
+
     public var isLetters: Bool {
         let notLetters = NSCharacterSet.letters.inverted
         return rangeOfCharacter(from: notLetters, options: String.CompareOptions.literal, range: nil) == nil
     }
-    
+
     public var isAlphanumeric: Bool {
         let notAlphanumeric = NSCharacterSet.decimalDigits.union(NSCharacterSet.letters).inverted
         return rangeOfCharacter(from: notAlphanumeric, options: String.CompareOptions.literal, range: nil) == nil
     }
-    
+
     public func matches(_ regex: String) -> Bool {
         let range = NSRange(location: 0, length: self.utf16.count)
         let regex = try! NSRegularExpression(pattern: regex, options: .caseInsensitive)
         return regex.firstMatch(in: self, options: [], range: range) != nil
     }
-    
+
     public func matchList(_ regex: String) -> [[String]] {
         guard let regex = try? NSRegularExpression(pattern: regex, options: []) else { return [] }
         let nsString = self as NSString
@@ -79,7 +79,7 @@ extension String {
     public func withoutHtmlTags() -> String {
         return self.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression, range: nil)
     }
-    
+
     public func htmlToRichText() -> NSAttributedString? {
         guard let data = self.data(using: String.Encoding.unicode) else { return nil }
 
@@ -89,16 +89,16 @@ extension String {
             documentAttributes: nil
         )
         else { return nil }
-        
+
         return converted
     }
-    
+
     public func toDate(_ format: String = "yyyy-MM-dd HH:mm:ss", fromTimeZone timeZone:String?)-> Date? {
-        
+
         let dateFormatter = DateFormatter()
         guard let timeZone:TimeZone = timeZone == nil ? TimeZone.autoupdatingCurrent : TimeZone(identifier: timeZone!)
         else { return nil }
-        
+
         dateFormatter.timeZone = timeZone
         dateFormatter.dateFormat = Definitions.DATE_FORMAT
 
@@ -119,7 +119,7 @@ extension String {
             withTemplate: stop)
         return modifiedString.components(separatedBy: stop)
     }
-    
+
     var md5: String {
         let data = Data(self.utf8)
         let hash = data.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) -> [UInt8] in

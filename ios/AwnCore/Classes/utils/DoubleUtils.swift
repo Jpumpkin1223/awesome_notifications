@@ -12,7 +12,7 @@ class DoubleUtils {
     public static func isNullOrEmpty(_ value:Double?) -> Bool {
         return value == nil
     }
-    
+
     // Note: sometimes Json parser converts Integer into Double values
     public static func extractDouble(_ value: Any?, defaultValue: AnyObject) -> Double {
         if(value == nil){
@@ -22,9 +22,9 @@ class DoubleUtils {
     }
 
     public static func convertToDouble(value: Any?) -> Double? {
-    
+
         var DoubleValue:Double? = nil
-        
+
         if(value != nil) {
 
             if (value is Double) {
@@ -43,4 +43,3 @@ class DoubleUtils {
         return DoubleValue;
     }
 }
-

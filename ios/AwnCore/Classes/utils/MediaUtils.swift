@@ -42,11 +42,11 @@ open class MediaUtils {
     }
 
     func cleanMediaPath(mediaPath:String?) -> String? {
-        
+
         if (mediaPath != nil) {
-            
+
             var cleanMedia = mediaPath ?? ""
-            
+
             if(
                 cleanMedia.replaceRegex(Definitions.MEDIA_VALID_NETWORK, replaceWith: "$2") ||
                 cleanMedia.replaceRegex(Definitions.MEDIA_VALID_FILE, replaceWith: "") ||

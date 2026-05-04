@@ -106,7 +106,7 @@
 
 ## [0.8.3]
 ### Added
-* New media player features (Playback state, speed and duration) for media player notifications 
+* New media player features (Playback state, speed and duration) for media player notifications
 ### Improved
 * Support for Flutter 3.16.0 and the new methods exclusive for Main targets on iOS
 * Dependencies updated
@@ -140,7 +140,7 @@
 ### Added
 * Full support for Flutter 3.13
 * Support for iOS 17
-* Compatibility with AGP 8 
+* Compatibility with AGP 8
 * Automated tests for Dart code in master, with over 90% coverage
 ### Fixed
 * New image provider for native resource media
@@ -163,9 +163,9 @@
 
 ## [0.7.5-dev.2+1]
 ### Improved
-* Android core dependencies moved to new repository 
+* Android core dependencies moved to new repository
 * Added new native module switcher to avoid the folder copy at example/android folder.
-* Added new test cases for actionType property 
+* Added new test cases for actionType property
 
 ## [0.7.5-dev.2]
 ### Fixed

@@ -8,11 +8,11 @@
 import Foundation
 
 public class NotificationActionReceiver {
-    
+
     let TAG = "NotificationActionReceiver"
-    
+
     // ************** SINGLETON PATTERN ***********************
-    
+
     static var instance:NotificationActionReceiver?
     public static var shared:NotificationActionReceiver {
         get {
@@ -22,27 +22,27 @@ public class NotificationActionReceiver {
         }
     }
     private init(){}
-    
+
     // ********************************************************
-    
+
     public func addNewActionEvent(
         fromResponse response: UNNotificationResponse,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
     ) throws {
-     
+
         var userText:String?
         if let textResponse = response as? UNTextInputNotificationResponse {
             userText =  textResponse.userText
         }
-        
+
         var notificationModel:NotificationModel? = nil
-        
+
         let userInfo = response
                 .notification
                 .request
                 .content
                 .userInfo
-        
+
         if let jsonData:String = userInfo[Definitions.NOTIFICATION_JSON] as? String
         {
             notificationModel =
@@ -54,7 +54,7 @@ public class NotificationActionReceiver {
         else {
             if userInfo[Definitions.NOTIFICATION_MODEL_CONTENT] != nil {
                 var mapData:[String:Any?] = [:]
-                
+
                 var contentData = JsonUtils.fromJson(userInfo[Definitions.NOTIFICATION_MODEL_CONTENT] as? String)
                 if contentData?[Definitions.NOTIFICATION_TITLE] == nil {
                     contentData?[Definitions.NOTIFICATION_TITLE] = response.notification.request.content.title
@@ -62,18 +62,18 @@ public class NotificationActionReceiver {
                 if contentData?[Definitions.NOTIFICATION_BODY] == nil {
                     contentData?[Definitions.NOTIFICATION_BODY] = response.notification.request.content.body
                 }
-                
+
                 mapData[Definitions.NOTIFICATION_MODEL_CONTENT]  = contentData
                 mapData[Definitions.NOTIFICATION_MODEL_SCHEDULE] = JsonUtils.fromJson(userInfo[Definitions.NOTIFICATION_MODEL_SCHEDULE] as? String)
                 mapData[Definitions.NOTIFICATION_MODEL_BUTTONS]  = JsonUtils.fromJsonArr(userInfo[Definitions.NOTIFICATION_MODEL_BUTTONS] as? String)
-                
+
                 if (userInfo[Definitions.NOTIFICATION_MODEL_IOS] != nil) {
                     let iosCustomData:[String:Any?]? = JsonUtils.fromJson(userInfo[Definitions.NOTIFICATION_MODEL_IOS] as? String)
                     if iosCustomData != nil {
                         mapData = MapUtils<[String:Any?]>.deepMerge(mapData, iosCustomData!)
                     }
                 }
-                
+
                 notificationModel = NotificationModel()
                 if notificationModel?.fromMap(arguments: mapData) == nil {
                     throw ExceptionFactory
@@ -95,16 +95,16 @@ public class NotificationActionReceiver {
                             message: "The action content doesn't contain any awesome information",
                             detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS + ".addNewActionEvent.jsonData")
                 }
-                
+
                 let title:String? = response.notification.request.content.title
                 let body:String? = response.notification.request.content.body
-                
+
                 notificationModel = NotificationModel()
                 notificationModel!.content = NotificationContentModel()
                 notificationModel!.content!.id = -1
                 notificationModel!.content!.title = title
                 notificationModel!.content!.body = body
-                
+
                 if StringUtils.shared.isNullOrEmpty(title) && StringUtils.shared.isNullOrEmpty(body) {
                     throw ExceptionFactory
                         .shared
@@ -115,7 +115,7 @@ public class NotificationActionReceiver {
                             detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS + ".addNewActionEvent.jsonData")
                 }
             }
-            
+
             if notificationModel!.content!.createdDate == nil {
                 let date:Date = response.notification.date
                 notificationModel!.content!.createdDate = RealDateTime
@@ -123,14 +123,14 @@ public class NotificationActionReceiver {
                 notificationModel!.content!.displayedDate =
                     notificationModel!.content!.createdDate
             }
-            
+
             let image:String? = (userInfo["fcm_options"] as? [String : Any?])?["image"] as? String
             if image != nil {
                 notificationModel!.content!.notificationLayout = .BigPicture
                 notificationModel!.content!.bigPicture = image
             }
         }
-        
+
         if !userInfo.isEmpty && notificationModel!.content!.payload == nil {
             notificationModel!.content!.payload = [:]
         }
@@ -143,10 +143,10 @@ public class NotificationActionReceiver {
             if key == Definitions.NOTIFICATION_MODEL_SCHEDULE { continue }
             if key == Definitions.NOTIFICATION_MODEL_ANDROID { continue }
             if key == Definitions.NOTIFICATION_MODEL_IOS { continue }
-            
+
             notificationModel!.content!.payload![key] = value as? String
         }
-            
+
         guard let actionReceived:ActionReceived =
                 NotificationBuilder
                     .newInstance()
@@ -165,18 +165,18 @@ public class NotificationActionReceiver {
                     message: "The action content doesn't contain any valid awesome content",
                     detailedCode: ExceptionCode.DETAILED_INVALID_ARGUMENTS + ".addNewActionEvent.actionReceived")
         }
-        
+
         let currentLifeCycle:NotificationLifeCycle =
             LifeCycleManager
                 .shared
                 .currentLifeCycle
-        
+
         actionReceived.registerLastDisplayedEvent(
             inLifeCycle: currentLifeCycle,
             fromNotificationResponse: response,
             fromNotificationSchedule: notificationModel!.schedule
         )
-        
+
         if actionReceived.actionType == .DismissAction {
             actionReceived.registerDismissedEvent(
                 withLifeCycle: currentLifeCycle)
@@ -185,7 +185,7 @@ public class NotificationActionReceiver {
             actionReceived.registerActionEvent(
                 withLifeCycle: currentLifeCycle)
         }
-        
+
 // Feature deactivated, because this is not the expected iOS notification behavior
 //        if #available(iOS 15.0, *), !actionReceived.autoDismissible! {
 //            if let notificationModel:NotificationModel =
@@ -213,9 +213,9 @@ public class NotificationActionReceiver {
 //                    }
 //            }
 //        }
-        
+
         switch actionReceived.actionType! {
-            
+
             case .Default:
                 BroadcastSender
                     .shared
@@ -223,7 +223,7 @@ public class NotificationActionReceiver {
                         actionReceived: actionReceived,
                         whenFinished: completionHandler)
                 break
-                
+
             case .KeepOnTop:
                 if LifeCycleManager.shared.currentLifeCycle != .AppKilled {
                     BroadcastSender
@@ -240,7 +240,7 @@ public class NotificationActionReceiver {
                             whenFinished: completionHandler)
                 }
                 break
-                
+
             case .SilentAction:
                 if LifeCycleManager.shared.currentLifeCycle != .AppKilled {
                     BroadcastSender
@@ -257,7 +257,7 @@ public class NotificationActionReceiver {
                             whenFinished: completionHandler)
                 }
                 break
-                
+
             case .SilentBackgroundAction:
                 BroadcastSender
                     .shared
@@ -265,7 +265,7 @@ public class NotificationActionReceiver {
                         silentBackgroundAction: actionReceived,
                         whenFinished: completionHandler)
                 break
-            
+
             case .DismissAction:
                 BroadcastSender
                     .shared
@@ -273,15 +273,15 @@ public class NotificationActionReceiver {
                         notificationDismissed: actionReceived,
                         whenFinished: completionHandler)
                 break
-                
+
             case .DisabledAction:
                 completionHandler(true, nil)
                 break
-            
+
             default:
                 completionHandler(true, nil)
                 break
         }
     }
-    
+
 }

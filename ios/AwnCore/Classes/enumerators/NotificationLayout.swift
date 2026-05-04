@@ -1,5 +1,5 @@
 public enum NotificationLayout : String, CaseIterable {
-    
+
   case Default = "Default"
   case BigPicture = "BigPicture"
   case BigText = "BigText"
@@ -8,5 +8,5 @@ public enum NotificationLayout : String, CaseIterable {
   case Messaging = "Messaging"
   case MessagingGroup = "MessagingGroup"
   case MediaPlayer = "MediaPlayer"
-  
+
 }

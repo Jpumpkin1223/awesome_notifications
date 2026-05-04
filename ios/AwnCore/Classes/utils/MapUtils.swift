@@ -8,7 +8,7 @@
 import Foundation
 
 public class MapUtils<T: Any> {
-    
+
     public static func isNullOrEmptyKey(map: [String : Any?], key: String) -> Bool {
 
         if(map.isEmpty) { return true }
@@ -30,13 +30,13 @@ public class MapUtils<T: Any> {
     public static func getValueOrDefault(reference: String, arguments: [String : Any?]?) -> T? {
         let value:Any? = arguments?[reference] ?? nil
         let defaultValue:T? = Definitions.initialValues[reference] as? T
-        
+
         if(value == nil) { return defaultValue }
-        
+
         if(T.self == Int.self){
             return IntUtils.convertToInt(value: value) as? T
         }
-        
+
         if(T.self == Float.self){
             return FloatUtils.convertToFloat(value: value) as? T
         }
@@ -44,7 +44,7 @@ public class MapUtils<T: Any> {
         if(T.self == Double.self){
             return DoubleUtils.convertToDouble(value: value) as? T
         }
-        
+
         if(T.self == TimeZone.self){
             if let identifier = value as? String {
                 return TimeZoneUtils
@@ -53,32 +53,32 @@ public class MapUtils<T: Any> {
                         fromTimeZoneId: identifier) as? T
             }
         }
-        
+
         if(value is T) { return value as? T }
-        
+
         if (value as AnyObject).isEmpty ?? false {
             return defaultValue
         }
-        
+
         return defaultValue
     }
-    
+
     public static func getRealDateOrDefault(reference: String, arguments: [String : Any?]?, defaultTimeZone:TimeZone) -> RealDateTime? {
         let defaultValue:RealDateTime? = Definitions.initialValues[reference] as? RealDateTime
-        
+
         guard let value:String = arguments?[reference] as? String
         else { return defaultValue }
-                
+
         if(T.self == RealDateTime.self){
             return RealDateTime(
                 fromDateText: value,
                 defaultTimeZone: defaultTimeZone
             )
         }
-        
+
         return defaultValue
     }
-    
+
     public static func deepMerge(_ originalMap:[String:Any?], _ newMap:[String:Any?]) -> [String:Any?]{
         var result = [String:Any?]()
         for (k1,v1) in originalMap {

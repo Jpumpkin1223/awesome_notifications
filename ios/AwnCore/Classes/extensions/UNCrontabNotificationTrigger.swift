@@ -9,31 +9,31 @@ import Foundation
 /*
 @available(iOS 10.0, *)
 open class UNCrontabNotificationTrigger : UNCalendarNotificationTrigger {
-    
+
     private var fireDate:Date?
     private var crontabRule:String?
     private var fireList:[Date]?
-    
+
     public init?(fireDate:Date?, crontabRule: String){
         super.init(coder: NSCoder)
-        
+
         self.fireDate = fireDate
         self.crontabRule = crontabRule
     }
-    
+
     public convenience init(fireList:[Date]){
         self.fireList = fireList
     }
-    
+
     required public init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
+
     open override func nextTriggerDate() -> Date? {
-        
+
         var nextValidDate:Date? = Date()
         let cron:CronUtils = CronUtils()
-        
+
         do {
 
             nextValidDate = cron.getNextCalendar(
@@ -76,5 +76,5 @@ open class UNCrontabNotificationTrigger : UNCalendarNotificationTrigger {
         }
         return nil
     }
-    
+
 }*/

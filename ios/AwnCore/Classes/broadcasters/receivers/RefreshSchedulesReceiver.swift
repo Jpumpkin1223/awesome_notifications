@@ -8,15 +8,15 @@
 import Foundation
 
 class RefreshSchedulesReceiver {
-    
+
     static let TAG = "RefreshSchedulesReceiver"
-    
+
     public func refreshSchedules(){
         let referenceDate = Date()
-        
+
         let lostSchedules = ScheduleManager.listPendingSchedules(referenceDate: referenceDate)
         for notificationModel in lostSchedules {
-            
+
             do {
                 let hasNextValidDate:Bool = (notificationModel.schedule?.hasNextValidDate() ?? false)
                 if notificationModel.schedule?.createdDate != nil && hasNextValidDate {
@@ -43,17 +43,17 @@ class RefreshSchedulesReceiver {
                             detailedCode: ExceptionCode.DETAILED_UNEXPECTED_ERROR+".ios.refreshSchedules")
             }
         }
-        
+
         clearDeactivatedSchedules();
     }
-    
+
     public func clearDeactivatedSchedules(){
-        
+
         UNUserNotificationCenter.current().getPendingNotificationRequests(completionHandler: { activeSchedules in
-            
+
             if activeSchedules.count > 0 {
                 let schedules = ScheduleManager.listSchedules()
-                
+
                 if(!ListUtils.isNullOrEmpty(schedules)){
                     for notificationModel in schedules {
                         var founded = false
@@ -77,5 +77,5 @@ class RefreshSchedulesReceiver {
             }
         })
     }
-    
+
 }

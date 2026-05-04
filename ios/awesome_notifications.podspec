@@ -24,5 +24,5 @@ A complete solution to create Local Notifications and Push Notifications, throug
     'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64'
   }
   s.swift_version = '5.3'
-  
+
 end

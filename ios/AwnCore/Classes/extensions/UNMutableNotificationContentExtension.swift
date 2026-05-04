@@ -9,9 +9,9 @@ import Foundation
 
 @available(iOS 10.0, *)
 extension UNMutableNotificationContent {
-    
+
     func copyContent(from: UNNotificationContent) -> UNMutableNotificationContent {
-        
+
         self.attachments = from.attachments
         self.badge = from.badge
         self.body = from.body
@@ -26,12 +26,12 @@ extension UNMutableNotificationContent {
             self.summaryArgument = from.summaryArgument
             self.summaryArgumentCount = from.summaryArgumentCount
         }
-        
+
         // An identifier for the content of the notification used by the system to customize the scene to be activated when tapping on a notification.
         if #available(iOS 13.0, *) {
             self.targetContentIdentifier = from.targetContentIdentifier
         }
-        
+
         return self
     }
 }

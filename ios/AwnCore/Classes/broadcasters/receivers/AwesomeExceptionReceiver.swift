@@ -8,11 +8,11 @@
 import Foundation
 
 public class AwesomeExceptionReceiver  {
-    
+
     let TAG = "AwesomeExceptionReceiver"
-    
+
     // ******************** SINGLETON PATTERN *****************************
-    
+
     static var instance:AwesomeExceptionReceiver?
     public static var shared:AwesomeExceptionReceiver {
         get {
@@ -22,21 +22,21 @@ public class AwesomeExceptionReceiver  {
         }
     }
     private init(){}
-    
-    
+
+
     // ******************* OBSERVER PATTERN *******************************
-    
+
     private lazy var eventListeners = [AwesomeExceptionListener]()
-    
+
     public func subscribeOnNotificationEvents(listener:AwesomeExceptionListener) -> Self {
         eventListeners.append(listener)
-        
+
         if AwesomeNotifications.debug {
             Logger.d(TAG, String(describing: listener) + " subscribed to receive exception events")
         }
         return self
     }
-    
+
     public func unsubscribeOnNotificationEvents(listener:AwesomeExceptionListener) -> Self {
         if let index = eventListeners.firstIndex(where: {$0 === listener}) {
             eventListeners.remove(at: index)
@@ -46,7 +46,7 @@ public class AwesomeExceptionReceiver  {
         }
         return self
     }
-    
+
     public func notifyExceptionEvent(
         fromClassName className:String,
         withAwesomeException awesomeException:AwesomeNotificationsException
@@ -58,6 +58,6 @@ public class AwesomeExceptionReceiver  {
                 withAwesomeException: awesomeException)
         }
     }
-    
-    
+
+
 }

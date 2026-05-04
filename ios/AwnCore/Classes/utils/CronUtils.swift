@@ -18,7 +18,7 @@ public final class CronUtils {
         calendar.timeZone = DateUtils.shared.utcTimeZone
         return calendar
     }
-    
+
     /// https://www.baeldung.com/cron-expressions
     /// <second> <minute> <hour> <day-of-month> <month> <day-of-week> <year>
     public func getNextCalendar(
@@ -32,7 +32,7 @@ public final class CronUtils {
         { return nil }
 
         var now:Date, delayedNow:Date
-        
+
         if fixedNowDate == nil {
             now = DateUtils.shared.getUTCDateTime()
         } else {
@@ -62,12 +62,12 @@ public final class CronUtils {
 
             case .orderedSame: // if initial date is right now, shows now
                 break
-            
+
             case .orderedAscending: // if initial date is in future, shows in future
                 if(StringUtils.shared.isNullOrEmpty(crontabRule))
                 { return initialScheduleDay }
                 break
-            
+
             default:
                 break
         }
@@ -77,7 +77,7 @@ public final class CronUtils {
         if (!StringUtils.shared.isNullOrEmpty(crontabRule)) {
 
             if(CronExpression.validate(cronExpression: crontabRule!)) {
-                
+
                 do {
                     let cronExpression:CronExpression = try CronExpression.init(crontabRule!)
                     let nextSchedule:Date? = cronExpression.getNextValidDate(referenceDate: now)
@@ -90,7 +90,7 @@ public final class CronUtils {
                     }
 
                 } catch {
-                    
+
                 }
             }
 

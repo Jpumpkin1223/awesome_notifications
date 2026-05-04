@@ -8,7 +8,7 @@
 import Foundation
 
 extension Bundle {
-    
+
     func getBundleName() -> String {
         var finalBundleName = Bundle.main.bundleIdentifier ?? "unknow"
         if(SwiftUtils.isRunningOnExtension()){

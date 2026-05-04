@@ -9,7 +9,7 @@ import Foundation
 
 @available(iOS 10.0, *)
 extension UNNotificationAttachment {
-    
+
     static func create(imageFileIdentifier: String, data: NSData, options: [NSObject : AnyObject]?) -> UNNotificationAttachment? {
 
         let tmpSubFolderName: String = ProcessInfo.processInfo.globallyUniqueString

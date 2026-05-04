@@ -8,26 +8,26 @@
 import Foundation
 
 public class NotificationCalendarModel : NotificationScheduleModel {
-    
+
     var _createdDate:RealDateTime?
     var _timeZone:TimeZone?
-    
+
     public init(){}
-    
+
     /// Initial reference date from schedule
     public var createdDate:RealDateTime? { get{
         return _createdDate
     } set(newValue){
         _createdDate = newValue
     }}
-    
+
     /// Initial reference date from schedule
     public var timeZone:TimeZone? { get{
         return _timeZone
     } set(newValue){
         _timeZone = newValue
     }}
-    
+
     /// Field number for get and set indicating the year.
     var year:Int?
     /// Field number for get and set indicating the month.
@@ -48,16 +48,16 @@ public class NotificationCalendarModel : NotificationScheduleModel {
     var weekOfYear:Int?
     /// Specify false to deliver the notification one time. Specify true to reschedule the notification request each time the notification is delivered.
     var repeats:Bool?
-    
+
     public func fromMap(arguments: [String : Any?]?) -> AbstractModel? {
-        
+
         self._createdDate =
             MapUtils<RealDateTime>.getRealDateOrDefault(
                 reference: Definitions.NOTIFICATION_CREATED_DATE, arguments: arguments, defaultTimeZone: RealDateTime.utcTimeZone)
-        
+
         self._timeZone =
             MapUtils<TimeZone>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_TIMEZONE, arguments: arguments)
-        
+
         self.year = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_YEAR, arguments: arguments)
         self.month = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_MONTH, arguments: arguments)
         self.day = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_DAY, arguments: arguments)
@@ -67,9 +67,9 @@ public class NotificationCalendarModel : NotificationScheduleModel {
         self.weekday = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_WEEKDAY, arguments: arguments)
         self.weekOfMonth = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_WEEKOFMONTH, arguments: arguments)
         self.weekOfYear = MapUtils<Int>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_WEEKOFYEAR, arguments: arguments)
-        
+
         self.repeats = MapUtils<Bool>.getValueOrDefault(reference: Definitions.NOTIFICATION_SCHEDULE_REPEATS, arguments: arguments)
-        
+
         if (self.year ?? 0) < 0 { self.year = nil }
         if (self.month ?? 0) < 0 { self.month = nil }
         if (self.day ?? 0) < 0 { self.day = nil }
@@ -79,7 +79,7 @@ public class NotificationCalendarModel : NotificationScheduleModel {
         if (self.weekday ?? 0) < 0 { self.weekday = nil }
         if (self.weekOfMonth ?? 0) < 0 { self.weekOfMonth = nil }
         if (self.weekOfYear ?? 0) < 0 { self.weekOfYear = nil }
-        
+
         // https://github.com/rafaelsetragni/awesome_notifications/issues/153#issuecomment-830732722
         if(self.weekday != nil){
             self.weekday = self.weekday == 7 ? 1 : (self.weekday! + 1)
@@ -90,7 +90,7 @@ public class NotificationCalendarModel : NotificationScheduleModel {
 
     public func toMap() -> [String : Any?] {
         var mapData:[String: Any?] = [:]
-        
+
         if(_timeZone != nil)   {mapData[Definitions.NOTIFICATION_SCHEDULE_TIMEZONE] = TimeZoneUtils.shared.timeZoneToString(timeZone: self._timeZone)}
         if(_createdDate != nil){mapData[Definitions.NOTIFICATION_CREATED_DATE] = self._createdDate!.description}
 
@@ -165,15 +165,15 @@ public class NotificationCalendarModel : NotificationScheduleModel {
         )
         return dateComponents
     }
-    
+
     public func getNextValidDate() -> RealDateTime? {
         let timeZone:TimeZone = self.timeZone ?? TimeZone.current
-        
+
         let referenceDate =
             (self.repeats ?? true) ?
                 RealDateTime(fromTimeZone: timeZone):
                 createdDate ?? RealDateTime(fromTimeZone: timeZone)
-        
+
         guard let nextValidDate =
                     DateUtils
                         .shared
@@ -183,19 +183,19 @@ public class NotificationCalendarModel : NotificationScheduleModel {
         else {
             return nil
         }
-        
+
         return RealDateTime(
             fromDate: nextValidDate,
             inTimeZone: timeZone)
     }
-    
+
     public func hasNextValidDate() -> Bool {
-        
+
         let timeZone:TimeZone = self.timeZone ?? TimeZone.current
         let nowDate:RealDateTime? = RealDateTime(fromTimeZone: timeZone)
-        
+
         let nextValidDate:RealDateTime? = getNextValidDate()
-        
+
         return
             nil != nextValidDate &&
             nil != nowDate &&
@@ -211,13 +211,12 @@ public class NotificationCalendarModel : NotificationScheduleModel {
                 dateMatching: toDateComponents(),
                 repeats: repeats!
             )
-            
+
             return trigger
-            
+
         } catch {
             Logger.e("NotificationCallendarModel", error.localizedDescription)
         }
         return nil
     }
 }
-

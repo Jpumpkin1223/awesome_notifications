@@ -1,5 +1,5 @@
 public enum ExceptionCode {
-    
+
     public static let CODE_MISSING_METHOD = "MISSING_METHOD"
     public static let CODE_UNKNOWN_EXCEPTION = "UNKNOWN_EXCEPTION"
     public static let CODE_INITIALIZATION_EXCEPTION = "INITIALIZATION_EXCEPTION"

@@ -8,9 +8,9 @@
 import Foundation
 
 public class DismissedManager {
-    
+
     static let sharedManager:SharedManager = SharedManager(tag: Definitions.SHARED_DISMISSED)
-    
+
     public static func removeDismissed(id:Int) -> Bool {
         return sharedManager.remove(referenceKey: String(id));
     }
@@ -18,12 +18,12 @@ public class DismissedManager {
     public static func listDismissed() -> [ActionReceived] {
         var returnedList:[ActionReceived] = []
         let dataList = sharedManager.getAllObjects()
-        
+
         for data in dataList {
             let received:ActionReceived = ActionReceived(nil).fromMap(arguments: data) as! ActionReceived
             returnedList.append(received)
         }
-        
+
         return returnedList
     }
 
@@ -45,5 +45,5 @@ public class DismissedManager {
     public static func removeDismissed(id:Int) {
         _ = sharedManager.remove(referenceKey: String(id))
     }
-    
+
 }

@@ -1,21 +1,21 @@
 public enum Definitions {
     public static let  USER_DEFAULT_TAG = "group.awn." + Bundle.main.getBundleName().md5.prefix(8)
     public static let  TEST_APP_GROUP = "AAA"
-    
+
     public static let  NOTIFICATION_MODEL_CONTENT = "content"
     public static let  NOTIFICATION_MODEL_SCHEDULE = "schedule"
     public static let  NOTIFICATION_MODEL_BUTTONS = "actionButtons"
     public static let  NOTIFICATION_MODEL_LOCALIZATIONS = "localizations"
-    
+
     public static let  MEDIA_VALID_NETWORK = "^https?:\\/\\/"//(www)?(\\.?[a-zA-Z0-9@:%.\\-_\\+~#=]{2,256}\\/?)+(\\?\\S+)$
     public static let  MEDIA_VALID_FILE = "^file:\\/\\/"
     public static let  MEDIA_VALID_ASSET = "^asset:\\/\\/"
     public static let  MEDIA_VALID_RESOURCE = "^resource:\\/\\/"
-    
+
     public static let  DEFAULT_CATEGORY_IDENTIFIER = "DEFAULT"
 
     public static let  IOS_BACKGROUND_SCHEDULER = "awesome_notifications.scheduler"
-    
+
     public static let  BROADCAST_CREATED_NOTIFICATION = "broadcast.awesome_notifications.CREATED_NOTIFICATION"
     public static let  BROADCAST_DISPLAYED_NOTIFICATION = "broadcast.awesome_notifications.DISPLAYED_NOTIFICATION"
     public static let  BROADCAST_DISMISSED_NOTIFICATION = "broadcast.awesome_notifications.DISMISSED_NOTIFICATION"
@@ -23,7 +23,7 @@ public enum Definitions {
     public static let  BROADCAST_DEFAULT_ACTION = "broadcast.awesome_notifications.DEFAULT_ACTION"
     public static let  BROADCAST_BACKGROUND_ACTION = "broadcast.awesome_notifications.BACKGROUND_ACTION"
     public static let  EXTRA_BROADCAST_MESSAGE = "notification"
- 
+
     public static let  ACTION_HANDLE = "actionHandle"
     public static let  SILENT_HANDLE = "awesomeSilentHandle"
     public static let  BACKGROUND_HANDLE = "awesomeDartBGHandle"
@@ -55,12 +55,12 @@ public enum Definitions {
     public static let  NOTIFICATION_SCHEDULE_WEEKOFYEAR = "weekOfYear"
     public static let  NOTIFICATION_SCHEDULE_INTERVAL = "interval"
     public static let  NOTIFICATION_SCHEDULE_REPEATS = "repeats"
-    
+
     public static let  NOTIFICATION_CRONTAB_EXPRESSION = "crontabExpression"
     public static let  NOTIFICATION_PRECISE_SCHEDULES = "preciseSchedules"
     public static let  NOTIFICATION_INITIAL_DATE_TIME = "initialDateTime"
     public static let  NOTIFICATION_EXPIRATION_DATE_TIME = "expirationDateTime"
-    
+
     public static let  CHANNEL_FLUTTER_PLUGIN = "awesome_notifications"
     public static let  DART_REVERSE_CHANNEL = "awesome_notifications_reverse"
 
@@ -87,10 +87,10 @@ public enum Definitions {
     public static let  CHANNEL_METHOD_DECREMENT_BADGE_COUNT = "decBadgeCount"
     public static let  CHANNEL_METHOD_GET_NEXT_DATE = "getNextDate"
     public static let  CHANNEL_METHOD_RESET_BADGE = "resetBadge"
-    
+
     public static let  CHANNEL_METHOD_SET_LOCALIZATION = "setLocalization"
     public static let  CHANNEL_METHOD_GET_LOCALIZATION = "getLocalization"
-    
+
     public static let  CHANNEL_METHOD_SHOW_NOTIFICATION_PAGE = "showNotificationPage"
     public static let  CHANNEL_METHOD_SHOW_ALARM_PAGE = "showAlarmPage"
     public static let  CHANNEL_METHOD_SHOW_GLOBAL_DND_PAGE = "showGlobalDndPage"
@@ -118,10 +118,10 @@ public enum Definitions {
     public static let  EVENT_RECEIVED_ACTION = "receivedAction"
     public static let  EVENT_DEFAULT_ACTION = "defaultAction"
     public static let  EVENT_SILENT_ACTION = "silentAction"
-    
+
     public static let  CHANNEL_METHOD_GET_UTC_TIMEZONE_IDENTIFIER = "getUtcTimeZoneIdentifier"
     public static let  CHANNEL_METHOD_GET_LOCAL_TIMEZONE_IDENTIFIER = "getLocalTimeZoneIdentifier"
-    
+
     public static let  CHANNEL_METHOD_LIST_ALL_SCHEDULES = "listAllSchedules"
 
     public static let  DEFAULT_ICON = "defaultIcon"
@@ -130,16 +130,16 @@ public enum Definitions {
     public static let  AWESOME_EXTENSION_CLASS_NAME = "extensionClass"
     public static let  AWESOME_LAST_DISPLAYED_DATE = "lastDisplayedDate"
     public static let  NOTIFICATION_BUTTON_ACTION_PREFIX = "ACTION_NOTIFICATION"
-    
+
     public static let  INITIALIZE_DEBUG_MODE = "debug"
     public static let  INITIALIZE_DEFAULT_ICON = "defaultIcon"
     public static let  INITIALIZE_CHANNELS = "initializeChannels"
     public static let  INITIALIZE_CHANNEL_GROUPS = "initializeChannelGroups"
 
     public static let  SHARED_PREFERENCES_CHANNEL_MANAGER = "channel_manager"
-    
+
     public static let  DATE_FORMAT = "yyyy-MM-dd HH:mm:ss"
-    
+
     public static let  DATE_FORMAT_TIMEZONE = "yyyy-MM-dd HH:mm:ss ZZZZ"
 
     public static let  NOTIFICATION_ICON_RESOURCE_ID = "iconResourceId"
@@ -153,7 +153,7 @@ public enum Definitions {
     public static let  NOTIFICATION_DISPLAYED_DATE = "displayedDate"
     public static let  NOTIFICATION_ACTION_DATE = "actionDate"
     public static let  NOTIFICATION_DISMISSED_DATE = "dismissedDate"
-    
+
     public static let  NOTIFICATION_MODEL_ANDROID = "Android"
     public static let  NOTIFICATION_MODEL_IOS = "iOS"
 
@@ -168,7 +168,7 @@ public enum Definitions {
     public static let  NOTIFICATION_BUTTON_KEY_INPUT = "buttonKeyInput"
     public static let  NOTIFICATION_JSON = "notificationJson"
     public static let  NOTIFICATION_TIMEOUT_AFTER = "timeoutAfter"
-    
+
     public static let  NOTIFICATION_BUTTON_LABELS = "buttonLabels"
     public static let  NOTIFICATION_ACTION_BUTTONS = "actionButtons"
     public static let  NOTIFICATION_BUTTON_KEY = "key"
@@ -182,10 +182,10 @@ public enum Definitions {
 
     public static let  NOTIFICATION_PAYLOAD = "payload"
     public static let  NOTIFICATION_INITIAL_FIXED_DATE = "fixedDate"
-    
+
     public static let  NOTIFICATION_ROUNDED_LARGE_ICON = "roundedLargeIcon"
     public static let  NOTIFICATION_ROUNDED_BIG_PICTURE = "roundedBigPicture"
-    
+
     public static let  NOTIFICATION_CREATED_DATE_TIME = "createdDateTime"
     public static let  NOTIFICATION_ENABLED = "enabled"
     public static let  NOTIFICATION_AUTO_DISMISSIBLE = "autoDismissible"

@@ -8,44 +8,44 @@
 import Foundation
 
 public class RealDateTime: Equatable, Comparable {
-    
+
     static let units: Set<Calendar.Component> =
         Set(arrayLiteral: .year, .month, .day, .hour, .minute, .second, .timeZone)
-    
+
     var currentDateComponents:DateComponents
     public var dateComponents:DateComponents {
         get { return currentDateComponents }
     }
-    
+
     public static var utcTimeZone = TimeZone(secondsFromGMT: 0)!
-    
+
     public var timeZone:TimeZone! {
         get {
             return dateComponents.timeZone!
         }
     }
-    
+
     public init(fromDateComponents dateComponents: DateComponents){
         self.currentDateComponents = dateComponents
     }
-    
+
     public init(fromTimeZone timeZone: TimeZone?){
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone ?? TimeZone.current
         currentDateComponents = calendar.dateComponents(RealDateTime.units, from: Date())
     }
-    
+
     public convenience init() {
         self.init(fromTimeZone: RealDateTime.utcTimeZone)
     }
-    
+
     public convenience init(fromDate date: Date, inTimeZone timeZone: TimeZone) {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let dateComponents = calendar.dateComponents(RealDateTime.units, from: date)
         self.init(fromDateComponents: dateComponents)
     }
-    
+
     public convenience init?(fromDateText date: String, inTimeZone timeZone: TimeZone) {
         guard let date = RealDateTime.stringToDate(date, timeZone: timeZone)
         else {
@@ -53,7 +53,7 @@ public class RealDateTime: Equatable, Comparable {
         }
         self.init(fromDate: date, inTimeZone: timeZone)
     }
-    
+
     public convenience init?(fromDateText date: String, inTimeZone timeZoneId: String) {
         guard let timeZone = TimeZone(identifier: timeZoneId)
         else {
@@ -61,7 +61,7 @@ public class RealDateTime: Equatable, Comparable {
         }
         self.init(fromDateText: date, inTimeZone: timeZone)
     }
-    
+
     public convenience init?(fromDateText textDate: String, defaultTimeZone timeZone: TimeZone?) {
         let matches = textDate.matchList("(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})( (\\S+))?")
         if !matches.isEmpty {
@@ -83,13 +83,13 @@ public class RealDateTime: Equatable, Comparable {
             return nil
         }
     }
-    
+
     static func stringToDate(_ dateTime:String?, timeZone:TimeZone?) -> Date? {
-        
+
         if(StringUtils.shared.isNullOrEmpty(dateTime)){ return nil }
-        
+
         guard let safeDateTime:String = dateTime else { return nil }
-        
+
         let dateFormatter = DateFormatter()
         dateFormatter.timeZone = timeZone ?? TimeZone.current
         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
@@ -97,7 +97,7 @@ public class RealDateTime: Equatable, Comparable {
         let date = dateFormatter.date(from: safeDateTime)
         return date
     }
-    
+
     public func add(_ dateComponent:Calendar.Component, value:Int){
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
@@ -105,7 +105,7 @@ public class RealDateTime: Equatable, Comparable {
         tempDate = calendar.date(byAdding: dateComponent, value: value, to: tempDate!)
         currentDateComponents = calendar.dateComponents(RealDateTime.units, from: tempDate!)
     }
-    
+
     public var date:Date {
         get {
             var calendar:Calendar = Calendar.current
@@ -113,11 +113,11 @@ public class RealDateTime: Equatable, Comparable {
             return calendar.date(from: dateComponents)!
         }
     }
-    
+
     public func shiftTimeZone(toTimeZone timeZone: TimeZone) -> RealDateTime {
         return RealDateTime.init(fromDate: self.date, inTimeZone: timeZone)
     }
-    
+
     public static func ==(lhs: RealDateTime, rhs: RealDateTime) -> Bool {
         if lhs.currentDateComponents.timeZone == rhs.currentDateComponents.timeZone {
             return lhs.currentDateComponents == rhs.currentDateComponents
@@ -125,7 +125,7 @@ public class RealDateTime: Equatable, Comparable {
         let shiftedLhs = lhs.shiftTimeZone(toTimeZone: rhs.dateComponents.timeZone!)
         return shiftedLhs.currentDateComponents == rhs.currentDateComponents
     }
-    
+
     public static func < (lhs: RealDateTime, rhs: RealDateTime) -> Bool {
         if lhs.currentDateComponents.timeZone == rhs.currentDateComponents.timeZone {
             return lhs.date < rhs.date
@@ -133,7 +133,7 @@ public class RealDateTime: Equatable, Comparable {
         let shiftedLhs = lhs.shiftTimeZone(toTimeZone: rhs.dateComponents.timeZone!)
         return shiftedLhs.date < rhs.date
     }
-    
+
     public static func > (lhs: RealDateTime, rhs: RealDateTime) -> Bool {
         if lhs.currentDateComponents.timeZone == rhs.currentDateComponents.timeZone {
             return lhs.date > rhs.date
@@ -141,20 +141,20 @@ public class RealDateTime: Equatable, Comparable {
         let shiftedLhs = lhs.shiftTimeZone(toTimeZone: rhs.dateComponents.timeZone!)
         return shiftedLhs.date > rhs.date
     }
-    
+
     public static func <=(lhs: RealDateTime, rhs: RealDateTime) -> Bool {
         return lhs < rhs || lhs == rhs
     }
-    
+
     public static func >=(lhs: RealDateTime, rhs: RealDateTime) -> Bool {
         return lhs > rhs || lhs == rhs
     }
-    
+
     public func copy(with zone: NSZone? = nil) -> RealDateTime {
         return RealDateTime.init(
             fromDateComponents: self.currentDateComponents)
     }
-    
+
     public var description: String {
         return String(
             format: "%04d-%02d-%02d %02d:%02d:%02d %@",
@@ -167,5 +167,5 @@ public class RealDateTime: Equatable, Comparable {
             currentDateComponents.timeZone!.identifier
         )
     }
-    
+
 }

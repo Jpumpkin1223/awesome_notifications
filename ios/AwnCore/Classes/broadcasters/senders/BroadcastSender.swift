@@ -8,11 +8,11 @@
 import Foundation
 
 class BroadcastSender {
-    
+
     private let TAG = "BroadcastSender"
-    
+
     // ************** SINGLETON PATTERN ***********************
-    
+
     static var instance:BroadcastSender?
     public static var shared:BroadcastSender {
         get {
@@ -22,9 +22,9 @@ class BroadcastSender {
         }
     }
     private init(){}
-    
+
     // ********************************************************
-    
+
     public func sendBroadcast(
         notificationCreated notificationReceived: NotificationReceived,
         whenFinished completionHandler: @escaping (Bool) -> Void
@@ -39,10 +39,10 @@ class BroadcastSender {
                     named: Definitions.BROADCAST_CREATED_NOTIFICATION,
                     with: notificationReceived)
         }
-        
+
         completionHandler(true)
     }
-    
+
     public func sendBroadcast(
         notificationDisplayed notificationReceived: NotificationReceived,
         whenFinished completionHandler: @escaping (Bool) -> Void
@@ -57,14 +57,14 @@ class BroadcastSender {
                     named: Definitions.BROADCAST_DISPLAYED_NOTIFICATION,
                     with: notificationReceived)
         }
-        
+
         DefaultsManager
             .shared
             .registerLastDisplayedDate()
-        
+
         completionHandler(true)
     }
-    
+
     public func sendBroadcast(
         actionReceived: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -81,10 +81,10 @@ class BroadcastSender {
                     with: actionReceived)
             Logger.d(TAG, "action broadcasted")
         }
-        
+
         completionHandler(true, nil)
     }
-    
+
     public func sendBroadcast(
         notificationDismissed actionReceived: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -99,10 +99,10 @@ class BroadcastSender {
                     named: Definitions.BROADCAST_DISMISSED_NOTIFICATION,
                     with: actionReceived)
         }
-        
+
         completionHandler(true, nil)
     }
-    
+
     public func sendBroadcast(
         silentAction: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -112,10 +112,10 @@ class BroadcastSender {
             .addActionEvent(
                 named: Definitions.BROADCAST_SILENT_ACTION,
                 with: silentAction)
-        
+
         completionHandler(true, nil)
     }
-    
+
     public func sendBroadcast(
         backgroundAction: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -125,10 +125,10 @@ class BroadcastSender {
             .addActionEvent(
                 named: Definitions.BROADCAST_BACKGROUND_ACTION,
                 with: backgroundAction)
-        
+
         completionHandler(true, nil)
     }
-    
+
     public func enqueue(
         silentAction actionReceived: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -139,7 +139,7 @@ class BroadcastSender {
                 SilentBackgroundAction: actionReceived,
                 withCompletionHandler: completionHandler)
     }
-    
+
     public func enqueue(
         silentBackgroundAction actionReceived: ActionReceived,
         whenFinished completionHandler: @escaping (Bool, Error?) -> Void
@@ -150,5 +150,5 @@ class BroadcastSender {
                 SilentBackgroundAction: actionReceived,
                 withCompletionHandler: completionHandler)
     }
-    
+
 }

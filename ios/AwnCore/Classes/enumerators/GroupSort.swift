@@ -6,8 +6,8 @@
 //
 
 public enum GroupSort : String, CaseIterable {
-    
+
     case Asc = "Asc"
     case Desc = "Desc"
-    
+
 }
